@@ -1,0 +1,93 @@
+
+"use client"
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
+import { Separator } from "@/components/ui/separator"
+import { Shield, Bell, User, Zap, Database, Key } from "lucide-react"
+
+export default function SettingsPage() {
+  return (
+    <div className="space-y-8 max-w-4xl mx-auto">
+      <div>
+        <h2 className="text-3xl font-headline font-bold mb-2">System Settings</h2>
+        <p className="text-muted-foreground">Configure your engine preferences and security parameters.</p>
+      </div>
+
+      <Card className="glass-panel border-white/5">
+        <CardHeader>
+          <CardTitle className="text-lg font-headline font-bold flex items-center gap-2">
+            <User className="h-5 w-5 text-primary" />
+            Profile Information
+          </CardTitle>
+          <CardDescription>Update your personal and organizational details.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Full Name</Label>
+              <Input placeholder="John Doe" className="bg-background border-white/10" />
+            </div>
+            <div className="space-y-2">
+              <Label>Email Address</Label>
+              <Input placeholder="john@example.com" className="bg-background border-white/10" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Organization Name</Label>
+            <Input placeholder="Ongo-Ki Technologies" className="bg-background border-white/10" />
+          </div>
+          <Button className="bg-primary text-background font-bold px-8">Save Changes</Button>
+        </CardContent>
+      </Card>
+
+      <Card className="glass-panel border-white/5">
+        <CardHeader>
+          <CardTitle className="text-lg font-headline font-bold flex items-center gap-2">
+            <Shield className="h-5 w-5 text-accent" />
+            Security & Access
+          </CardTitle>
+          <CardDescription>Manage authentication layers and API keys.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="space-y-0.5">
+              <p className="text-sm font-bold">Two-Factor Authentication</p>
+              <p className="text-xs text-muted-foreground">Add an extra layer of security to your account.</p>
+            </div>
+            <Switch />
+          </div>
+          <Separator className="bg-white/5" />
+          <div className="flex items-center justify-between">
+            <div className="space-y-0.5">
+              <p className="text-sm font-bold">API Access Logging</p>
+              <p className="text-xs text-muted-foreground">Track all incoming requests to your nodes.</p>
+            </div>
+            <Switch defaultChecked />
+          </div>
+          <div className="pt-4">
+            <Button variant="outline" className="border-white/10">
+              <Key className="h-4 w-4 mr-2" /> Rotate API Keys
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="glass-panel border-white/5 border-destructive/20">
+        <CardHeader>
+          <CardTitle className="text-lg font-headline font-bold text-destructive">Danger Zone</CardTitle>
+          <CardDescription>Irreversible actions for your engine.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex items-center justify-between">
+          <p className="text-xs text-muted-foreground max-w-md">
+            Deleting your account will purge all auth flows, social nodes, and historical data from our servers.
+          </p>
+          <Button variant="destructive">Delete Engine Instance</Button>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}

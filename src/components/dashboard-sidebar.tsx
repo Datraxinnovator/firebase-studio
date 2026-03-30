@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -11,7 +12,9 @@ import {
   Zap, 
   BarChart3, 
   Settings,
-  Database
+  Database,
+  ShieldCheck,
+  FileText
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
@@ -22,8 +25,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarProvider,
-  SidebarTrigger,
   SidebarGroup,
   SidebarGroupLabel,
   SidebarGroupContent
@@ -35,6 +36,7 @@ const menuItems = [
   { name: "Social Connector", icon: Share2, href: "/dashboard/connector" },
   { name: "Content Hub", icon: Calendar, href: "/dashboard/content" },
   { name: "Analytics", icon: BarChart3, href: "/dashboard/analytics" },
+  { name: "Enterprise", icon: ShieldCheck, href: "/dashboard/enterprise" },
 ]
 
 export function DashboardSidebar() {
@@ -86,7 +88,7 @@ export function DashboardSidebar() {
           <SidebarGroupContent>
             <SidebarMenu className="px-3">
               <SidebarMenuItem>
-                <SidebarMenuButton asChild className="hover:bg-white/5">
+                <SidebarMenuButton asChild isActive={pathname === "/dashboard/settings"} className="hover:bg-white/5">
                   <Link href="/dashboard/settings" className="flex items-center gap-3">
                     <Settings className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Settings</span>
@@ -94,7 +96,7 @@ export function DashboardSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild className="hover:bg-white/5">
+                <SidebarMenuButton asChild isActive={pathname === "/dashboard/help"} className="hover:bg-white/5">
                   <Link href="/dashboard/help" className="flex items-center gap-3">
                     <Zap className="h-5 w-5 text-accent" />
                     <span className="font-medium">Documentation</span>
