@@ -1,17 +1,17 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Database, Shield, Zap, Sparkles } from "lucide-react"
+import { ArrowRight, Database, Shield, Zap, Sparkles, Lock, Globe, ShieldCheck } from "lucide-react"
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#191B1C] text-white overflow-hidden selection:bg-primary selection:text-background">
+    <div className="min-h-screen bg-[#191B1C] text-white overflow-hidden selection:bg-primary selection:text-background scroll-smooth">
       {/* Decorative Blur */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[120px]" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-accent/20 rounded-full blur-[120px]" />
       </div>
 
-      <nav className="relative z-10 flex items-center justify-between px-6 lg:px-20 py-8">
+      <nav className="relative z-50 flex items-center justify-between px-6 lg:px-20 py-8">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center glow-primary">
             <Database className="text-background h-6 w-6" />
@@ -21,7 +21,7 @@ export default function LandingPage() {
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <Link href="#features" className="hover:text-primary transition-colors">Features</Link>
           <Link href="#security" className="hover:text-primary transition-colors">Security</Link>
-          <Link href="#pricing" className="hover:text-primary transition-colors">Enterprise</Link>
+          <Link href="/dashboard/enterprise" className="hover:text-primary transition-colors">Enterprise</Link>
         </div>
         <Link href="/dashboard">
           <Button className="bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold px-6">
@@ -57,7 +57,7 @@ export default function LandingPage() {
         </div>
 
         {/* Feature Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-32 w-full max-w-6xl">
+        <div id="features" className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-32 w-full max-w-6xl scroll-mt-24">
           {[
             { 
               title: "Secure Auth Flows", 
@@ -84,16 +84,61 @@ export default function LandingPage() {
             </div>
           ))}
         </div>
+
+        {/* Security Section */}
+        <section id="security" className="mt-32 w-full max-w-6xl scroll-mt-24">
+          <div className="glass-panel border-white/5 bg-gradient-to-br from-card/50 via-background to-card/50 p-12 rounded-[3rem] text-left relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:opacity-20 transition-opacity">
+              <Lock className="h-64 w-64 text-primary" />
+            </div>
+            <div className="relative z-10 max-w-2xl">
+              <Badge className="bg-primary/20 text-primary border-primary/20 mb-6 px-4 py-1">FORTIFIED BY ONGO-KI</Badge>
+              <h2 className="text-4xl lg:text-5xl font-headline font-bold mb-6">Uncompromising Security Protocols</h2>
+              <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
+                Our infrastructure is built on a foundation of zero-trust architecture. From multi-layered encryption to 
+                real-time threat detection, we ensure your users' data remains sovereign and secure.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="flex items-center gap-4">
+                  <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <ShieldCheck className="h-5 w-5 text-primary" />
+                  </div>
+                  <span className="font-bold text-sm">SOC2 Type II Compliant</span>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                    <Globe className="h-5 w-5 text-accent" />
+                  </div>
+                  <span className="font-bold text-sm">Global Data Residency</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="relative z-10 border-t border-white/5 py-12 px-6 lg:px-20 flex flex-col md:flex-row justify-between items-center gap-8">
+      <footer className="relative z-10 border-t border-white/5 py-12 px-6 lg:px-20 flex flex-col md:flex-row justify-between items-center gap-8 bg-background/50">
+        <div className="flex items-center gap-2">
+          <Database className="text-primary h-5 w-5" />
+          <span className="font-headline font-bold text-lg tracking-tight">ONGO-KI</span>
+        </div>
         <p className="text-sm text-muted-foreground">© 2024 Ongo-Ki Technologies. All rights reserved.</p>
         <div className="flex gap-8 text-sm text-muted-foreground">
           <Link href="#" className="hover:text-white transition-colors">Privacy</Link>
           <Link href="#" className="hover:text-white transition-colors">Terms</Link>
-          <Link href="#" className="hover:text-white transition-colors">Status</Link>
+          <Link href="/dashboard/help" className="hover:text-white transition-colors">Docs</Link>
         </div>
       </footer>
     </div>
   )
 }
+
+function Badge({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", className)}>
+      {children}
+    </div>
+  )
+}
+
+import { cn } from "@/lib/utils"
