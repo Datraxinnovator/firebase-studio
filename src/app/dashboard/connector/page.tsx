@@ -1,10 +1,11 @@
+
 "use client"
 
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
+import { useToast } from "@/hooks/use-toast"
 import { 
   Instagram, 
   Twitter, 
@@ -14,11 +15,11 @@ import {
   PlusCircle, 
   ExternalLink,
   ShieldCheck,
-  CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Loader2
 } from "lucide-react"
 
-const socialPlatforms = [
+const initialPlatforms = [
   { 
     id: "instagram", 
     name: "Instagram", 
@@ -72,6 +73,22 @@ const socialPlatforms = [
 ]
 
 export default function SocialConnector() {
+  const { toast } = useToast()
+  const [platforms, setPlatforms] = useState(initialPlatforms)
+  const [completing, setCompleting] = useState(false)
+
+  const handleCompleteConnection = () => {
+    setCompleting(true)
+    setTimeout(() => {
+      setCompleting(false)
+      setPlatforms(prev => prev.map(p => p.id === 'youtube' ? { ...p, status: 'connected' } : p))
+      toast({
+        title: "Handshake Complete",
+        description: "YouTube node is now fully synchronized with your engine.",
+      })
+    }, 2000)
+  }
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -79,13 +96,16 @@ export default function SocialConnector() {
           <h2 className="text-3xl font-headline font-bold mb-2">Social Nexus</h2>
           <p className="text-muted-foreground">Manage your cross-platform digital identity and connection security.</p>
         </div>
-        <Button className="bg-primary text-background hover:bg-primary/90 glow-primary font-bold">
+        <Button 
+          className="bg-primary text-background hover:bg-primary/90 glow-primary font-bold"
+          onClick={() => toast({ title: "Portal Opening", description: "Redirecting to platform authorization gateway..." })}
+        >
           <PlusCircle className="h-4 w-4 mr-2" /> Connect New Account
         </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {socialPlatforms.map((platform) => (
+        {platforms.map((platform) => (
           <Card key={platform.id} className="glass-panel border-white/5 relative overflow-hidden group">
             {platform.status === "connected" && (
               <div className="absolute top-0 right-0 p-3">
@@ -100,7 +120,7 @@ export default function SocialConnector() {
                 <div>
                   <CardTitle className="font-headline font-bold">{platform.name}</CardTitle>
                   <CardDescription className="text-xs uppercase tracking-tighter">
-                    {platform.status === "connected" ? "ACTIVE NODE" : "INACTIVE NODE"}
+                    {platform.status === "connected" ? "ACTIVE NODE" : platform.status === "pending" ? "AWAITING SYNC" : "INACTIVE NODE"}
                   </CardDescription>
                 </div>
               </div>
@@ -122,7 +142,17 @@ export default function SocialConnector() {
                   <ShieldCheck className="h-4 w-4 text-primary" />
                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Secure Sync</span>
                 </div>
-                <Switch checked={platform.status === "connected"} />
+                <Switch 
+                  checked={platform.status === "connected"} 
+                  onCheckedChange={(v) => {
+                    const newStatus = v ? "connected" : "disconnected";
+                    setPlatforms(prev => prev.map(p => p.id === platform.id ? { ...p, status: newStatus as any } : p))
+                    toast({
+                      title: v ? "Node Activated" : "Node Deactivated",
+                      description: `${platform.name} sync status has been updated.`
+                    })
+                  }}
+                />
               </div>
             </CardContent>
             <div className="p-4 pt-0">
@@ -137,7 +167,10 @@ export default function SocialConnector() {
           </Card>
         ))}
 
-        <Card className="glass-panel border-white/5 border-dashed border-2 flex flex-col items-center justify-center p-8 text-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+        <Card 
+          className="glass-panel border-white/5 border-dashed border-2 flex flex-col items-center justify-center p-8 text-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
+          onClick={() => toast({ title: "Feature Coming Soon", description: "Direct platform integration is being expanded." })}
+        >
           <div className="h-16 w-16 rounded-full bg-white/5 flex items-center justify-center mb-4 group hover:bg-white/10 transition-colors">
             <PlusCircle className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors" />
           </div>
@@ -152,14 +185,19 @@ export default function SocialConnector() {
             <AlertCircle className="h-10 w-10 text-accent" />
           </div>
           <div className="flex-1 space-y-2 text-center md:text-left">
-            <h3 className="text-2xl font-headline font-bold">influencer Engine Status</h3>
+            <h3 className="text-2xl font-headline font-bold">Influencer Engine Status</h3>
             <p className="text-muted-foreground max-w-2xl">
               Your social nodes are operating at 94% efficiency. One account (YouTube) is awaiting OAuth finalization. 
               Click "Complete Connection" to finalize the secure handshake.
             </p>
           </div>
-          <Button className="bg-accent text-white hover:bg-accent/90 glow-accent font-bold px-8 py-6">
-            Complete Connection
+          <Button 
+            className="bg-accent text-white hover:bg-accent/90 glow-accent font-bold px-8 py-6"
+            onClick={handleCompleteConnection}
+            disabled={completing || platforms.find(p => p.id === 'youtube')?.status === 'connected'}
+          >
+            {completing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
+            {platforms.find(p => p.id === 'youtube')?.status === 'connected' ? "Connection Verified" : "Complete Connection"}
           </Button>
         </CardContent>
       </Card>

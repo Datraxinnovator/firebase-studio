@@ -1,15 +1,31 @@
 
 "use client"
 
+import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Separator } from "@/components/ui/separator"
-import { Shield, Bell, User, Zap, Database, Key } from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
+import { Shield, Bell, User, Zap, Database, Key, Loader2 } from "lucide-react"
 
 export default function SettingsPage() {
+  const { toast } = useToast()
+  const [saving, setSaving] = useState(false)
+
+  const handleSave = () => {
+    setSaving(true)
+    setTimeout(() => {
+      setSaving(false)
+      toast({
+        title: "Settings Saved",
+        description: "Your system preferences have been updated across all connected nodes.",
+      })
+    }, 1000)
+  }
+
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       <div>
@@ -40,7 +56,14 @@ export default function SettingsPage() {
             <Label>Organization Name</Label>
             <Input placeholder="Ongo-Ki Technologies" className="bg-background border-white/10" />
           </div>
-          <Button className="bg-primary text-background font-bold px-8">Save Changes</Button>
+          <Button 
+            className="bg-primary text-background font-bold px-8"
+            onClick={handleSave}
+            disabled={saving}
+          >
+            {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
+            {saving ? "Saving..." : "Save Changes"}
+          </Button>
         </CardContent>
       </Card>
 
@@ -58,7 +81,7 @@ export default function SettingsPage() {
               <p className="text-sm font-bold">Two-Factor Authentication</p>
               <p className="text-xs text-muted-foreground">Add an extra layer of security to your account.</p>
             </div>
-            <Switch />
+            <Switch onCheckedChange={(v) => toast({ title: v ? "2FA Enabled" : "2FA Disabled", description: "Security settings updated." })} />
           </div>
           <Separator className="bg-white/5" />
           <div className="flex items-center justify-between">
@@ -66,10 +89,10 @@ export default function SettingsPage() {
               <p className="text-sm font-bold">API Access Logging</p>
               <p className="text-xs text-muted-foreground">Track all incoming requests to your nodes.</p>
             </div>
-            <Switch defaultChecked />
+            <Switch defaultChecked onCheckedChange={(v) => toast({ title: "Logging Updated", description: `API logging is now ${v ? 'active' : 'inactive'}.` })} />
           </div>
           <div className="pt-4">
-            <Button variant="outline" className="border-white/10">
+            <Button variant="outline" className="border-white/10" onClick={() => toast({ title: "Keys Rotated", description: "All active API keys have been invalidated and replaced." })}>
               <Key className="h-4 w-4 mr-2" /> Rotate API Keys
             </Button>
           </div>
@@ -85,7 +108,7 @@ export default function SettingsPage() {
           <p className="text-xs text-muted-foreground max-w-md">
             Deleting your account will purge all auth flows, social nodes, and historical data from our servers.
           </p>
-          <Button variant="destructive">Delete Engine Instance</Button>
+          <Button variant="destructive" onClick={() => toast({ title: "Action Restricted", description: "Please contact support to initiate account deletion.", variant: "destructive" })}>Delete Engine Instance</Button>
         </CardContent>
       </Card>
     </div>

@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react"
@@ -6,20 +7,20 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useToast } from "@/hooks/use-toast"
 import { 
   ShieldCheck, 
   Smartphone, 
   Mail, 
   Globe, 
-  Palette, 
   Lock,
-  User,
-  ArrowRight,
-  Fingerprint
+  Fingerprint,
+  Loader2
 } from "lucide-react"
 
 export default function AuthBuilder() {
+  const { toast } = useToast()
+  const [isDeploying, setIsDeploying] = useState(false)
   const [config, setConfig] = useState({
     title: "Welcome Back",
     brandColor: "#47B4EB",
@@ -30,6 +31,17 @@ export default function AuthBuilder() {
     theme: "dark"
   })
 
+  const handleDeploy = () => {
+    setIsDeploying(true)
+    setTimeout(() => {
+      setIsDeploying(false)
+      toast({
+        title: "Configuration Deployed",
+        description: "Your custom auth flow is now live on the edge nodes.",
+      })
+    }, 1500)
+  }
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -38,13 +50,19 @@ export default function AuthBuilder() {
           <p className="text-muted-foreground">Configure and preview your secure authentication flows in real-time.</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" className="border-white/10">Save Draft</Button>
-          <Button className="bg-primary text-background hover:bg-primary/90">Deploy Configuration</Button>
+          <Button variant="outline" className="border-white/10" onClick={() => toast({ title: "Draft Saved", description: "Your current progress has been stored locally." })}>Save Draft</Button>
+          <Button 
+            className="bg-primary text-background hover:bg-primary/90"
+            onClick={handleDeploy}
+            disabled={isDeploying}
+          >
+            {isDeploying ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
+            {isDeploying ? "Deploying..." : "Deploy Configuration"}
+          </Button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Controls Sidebar */}
         <div className="lg:col-span-4 space-y-6">
           <Card className="glass-panel border-white/5">
             <CardHeader>
@@ -136,7 +154,6 @@ export default function AuthBuilder() {
           </div>
         </div>
 
-        {/* Live Preview Area */}
         <div className="lg:col-span-8">
           <div className="h-full min-h-[600px] glass-panel rounded-3xl border-white/5 p-4 flex flex-col">
             <div className="flex items-center gap-2 mb-4 px-2">
@@ -153,11 +170,9 @@ export default function AuthBuilder() {
             </div>
 
             <div className="flex-1 bg-background/50 rounded-2xl flex items-center justify-center p-8 relative overflow-hidden group">
-              {/* Background decorative elements */}
               <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-[100px] animate-pulse" />
               <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent/10 rounded-full blur-[100px] animate-pulse delay-700" />
 
-              {/* The Preview Form */}
               <div className="w-full max-w-[380px] space-y-8 z-10 transition-all duration-500 scale-100 group-hover:scale-[1.02]">
                 <div className="text-center space-y-2">
                   <div className="inline-flex h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-accent items-center justify-center mb-4 shadow-lg">
@@ -224,7 +239,6 @@ export default function AuthBuilder() {
                 </div>
               </div>
 
-              {/* Security Badge */}
               <div className="absolute bottom-6 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
                 <ShieldCheck className="h-3 w-3 text-green-500" />
                 <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">End-to-End Encrypted</span>

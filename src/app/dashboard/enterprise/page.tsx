@@ -5,7 +5,8 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { CheckCircle2, ShieldCheck, Zap, Star, Crown, ArrowRight, AlertCircle } from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
+import { CheckCircle2, ShieldCheck, Zap, Star, Crown, ArrowRight, AlertCircle, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const tiers = [
@@ -65,7 +66,22 @@ const tiers = [
 ]
 
 export default function EnterprisePage() {
+  const { toast } = useToast()
   const [selectedTier, setSelectedTier] = useState("tier-professional")
+  const [isUpdating, setIsUpdating] = useState(false)
+
+  const handleSelectPlan = (tierId: string) => {
+    setSelectedTier(tierId)
+    setIsUpdating(true)
+    setTimeout(() => {
+      setIsUpdating(false)
+      const tierName = tiers.find(t => t.id === tierId)?.name;
+      toast({
+        title: "Plan Updated",
+        description: `You have successfully switched to the ${tierName} tier.`,
+      })
+    }, 1200)
+  }
 
   return (
     <div className="space-y-12 max-w-7xl mx-auto">
@@ -86,7 +102,7 @@ export default function EnterprisePage() {
               tier.popular && "border-primary/50 shadow-2xl shadow-primary/10",
               tier.id === selectedTier && "ring-2 ring-primary/20"
             )}
-            onClick={() => setSelectedTier(tier.id)}
+            onClick={() => handleSelectPlan(tier.id)}
           >
             {tier.popular && (
               <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -127,7 +143,9 @@ export default function EnterprisePage() {
                   tier.id === selectedTier && tier.popular && "bg-primary text-background hover:bg-primary/90 glow-primary",
                   tier.id === selectedTier && !tier.popular && "border-white/50 bg-white/5"
                 )}
+                disabled={isUpdating && selectedTier === tier.id}
               >
+                {isUpdating && selectedTier === tier.id ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                 {tier.id === selectedTier ? "Selected Plan" : "Select Plan"}
               </Button>
             </CardFooter>
@@ -156,7 +174,11 @@ export default function EnterprisePage() {
               Need more than unlimited? Our technical team can architect a bespoke solution for high-frequency deployment environments.
             </p>
           </div>
-          <Button variant="outline" className="border-white/10 px-8 py-6 font-bold">
+          <Button 
+            variant="outline" 
+            className="border-white/10 px-8 py-6 font-bold"
+            onClick={() => toast({ title: "Inquiry Sent", description: "A sales architect will contact you within 24 hours." })}
+          >
             Contact Sales <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>
