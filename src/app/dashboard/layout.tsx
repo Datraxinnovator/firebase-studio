@@ -1,5 +1,8 @@
 import { DashboardSidebar } from "@/components/dashboard-sidebar"
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
+import { Button } from "@/components/ui/button"
+import { Home } from "lucide-react"
+import Link from "next/link"
 
 export default function DashboardLayout({
   children,
@@ -15,7 +18,14 @@ export default function DashboardLayout({
             <div className="flex items-center gap-4">
               <SidebarTrigger />
               <div className="h-6 w-px bg-white/10 hidden md:block" />
-              <div className="hidden md:flex flex-col">
+              <Link href="/">
+                <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white hover:bg-white/5">
+                  <Home className="h-4 w-4 mr-2" />
+                  <span className="hidden sm:inline">Back to Home</span>
+                </Button>
+              </Link>
+              <div className="h-6 w-px bg-white/10 hidden lg:block" />
+              <div className="hidden lg:flex flex-col">
                 <p className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">Connected Node</p>
                 <p className="text-sm font-semibold text-primary">Region-US-East-1</p>
               </div>

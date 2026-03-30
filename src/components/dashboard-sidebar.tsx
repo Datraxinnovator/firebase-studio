@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -14,7 +13,7 @@ import {
   Settings,
   Database,
   ShieldCheck,
-  FileText
+  Home
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
@@ -27,7 +26,8 @@ import {
   SidebarMenuItem,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarGroupContent
+  SidebarGroupContent,
+  SidebarSeparator
 } from "@/components/ui/sidebar"
 
 const menuItems = [
@@ -58,6 +58,24 @@ export function DashboardSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel className="px-6 text-xs font-semibold text-muted-foreground uppercase tracking-widest">Navigation</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu className="px-3">
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild className="hover:bg-white/5">
+                  <Link href="/" className="flex items-center gap-3 py-6">
+                    <Home className="h-5 w-5 text-muted-foreground" />
+                    <span className="font-medium">Exit to Home</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarSeparator className="bg-white/5" />
+
         <SidebarGroup>
           <SidebarGroupLabel className="px-6 text-xs font-semibold text-muted-foreground uppercase tracking-widest">Main Menu</SidebarGroupLabel>
           <SidebarGroupContent>
