@@ -1,0 +1,22 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-abstract",
+      "description": "Abstract digital connection lines",
+      "imageUrl": "https://picsum.photos/seed/ongo1/1200/800",
+      "imageHint": "abstract technology"
+    },
+    {
+      "id": "avatar-influencer",
+      "description": "Modern profile of a content creator",
+      "imageUrl": "https://picsum.photos/seed/influencer1/200/200",
+      "imageHint": "portrait photography"
+    },
+    {
+      "id": "social-preview",
+      "description": "Mockup of a social media post",
+      "imageUrl": "https://picsum.photos/seed/social1/600/400",
+      "imageHint": "social media"
+    }
+  ]
+}

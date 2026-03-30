@@ -1,0 +1,121 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { 
+  LayoutDashboard, 
+  UserPlus, 
+  Share2, 
+  Calendar, 
+  Zap, 
+  BarChart3, 
+  Settings,
+  Database
+} from "lucide-react"
+import { cn } from "@/lib/utils"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupContent
+} from "@/components/ui/sidebar"
+
+const menuItems = [
+  { name: "Overview", icon: LayoutDashboard, href: "/dashboard" },
+  { name: "Auth Builder", icon: UserPlus, href: "/dashboard/auth-builder" },
+  { name: "Social Connector", icon: Share2, href: "/dashboard/connector" },
+  { name: "Content Hub", icon: Calendar, href: "/dashboard/content" },
+  { name: "Analytics", icon: BarChart3, href: "/dashboard/analytics" },
+]
+
+export function DashboardSidebar() {
+  const pathname = usePathname()
+
+  return (
+    <Sidebar className="border-r border-white/10 bg-card/30 backdrop-blur-xl">
+      <SidebarHeader className="p-6">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center glow-primary">
+            <Database className="text-background h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="font-headline font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+              ONGO-KI
+            </h1>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Studio Engine</p>
+          </div>
+        </div>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel className="px-6 text-xs font-semibold text-muted-foreground uppercase tracking-widest">Main Menu</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu className="px-3">
+              {menuItems.map((item) => (
+                <SidebarMenuItem key={item.name}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === item.href}
+                    className={cn(
+                      "transition-all duration-200 hover:bg-white/5",
+                      pathname === item.href && "bg-primary/10 text-primary border-l-4 border-primary rounded-l-none"
+                    )}
+                  >
+                    <Link href={item.href} className="flex items-center gap-3 py-6">
+                      <item.icon className={cn("h-5 w-5", pathname === item.href ? "text-primary" : "text-muted-foreground")} />
+                      <span className="font-medium">{item.name}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="px-6 text-xs font-semibold text-muted-foreground uppercase tracking-widest">Support</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu className="px-3">
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild className="hover:bg-white/5">
+                  <Link href="/dashboard/settings" className="flex items-center gap-3">
+                    <Settings className="h-5 w-5 text-muted-foreground" />
+                    <span className="font-medium">Settings</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild className="hover:bg-white/5">
+                  <Link href="/dashboard/help" className="flex items-center gap-3">
+                    <Zap className="h-5 w-5 text-accent" />
+                    <span className="font-medium">Documentation</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter className="p-6 border-t border-white/5">
+        <div className="flex items-center gap-3 px-2">
+          <div className="h-8 w-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center">
+            <span className="text-xs font-bold text-accent">OK</span>
+          </div>
+          <div className="flex-1 overflow-hidden">
+            <p className="text-sm font-semibold truncate">Dev User</p>
+            <p className="text-[10px] text-muted-foreground truncate">pro-tier-v1.2</p>
+          </div>
+        </div>
+      </SidebarFooter>
+    </Sidebar>
+  )
+}
