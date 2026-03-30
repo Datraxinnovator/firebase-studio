@@ -5,20 +5,21 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { CheckCircle2, ShieldCheck, Zap, Star, Crown, ArrowRight } from "lucide-react"
+import { CheckCircle2, ShieldCheck, Zap, Star, Crown, ArrowRight, AlertCircle } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 const tiers = [
   {
     name: "Starter",
     id: "tier-starter",
-    price: "$0",
-    description: "Perfect for testing the engine and building small-scale auth flows.",
+    price: "$10",
+    description: "3-day trial included. Note: Build exports are disabled until the first payment is processed.",
     features: [
       "Basic Auth Templates",
       "1 Social Node Connection",
       "Standard Encryption",
-      "Community Support",
-      "Weekly Analytics"
+      "3-Day Full Feature Trial",
+      "Build Exports (After Payment)"
     ],
     icon: Zap,
     color: "text-muted-foreground",
@@ -81,8 +82,9 @@ export default function EnterprisePage() {
           <Card 
             key={tier.id} 
             className={cn(
-              "relative glass-panel border-white/5 transition-all duration-300 hover:translate-y-[-8px]",
-              tier.popular && "border-primary/50 shadow-2xl shadow-primary/10"
+              "relative glass-panel border-white/5 transition-all duration-300 hover:translate-y-[-8px] cursor-pointer",
+              tier.popular && "border-primary/50 shadow-2xl shadow-primary/10",
+              tier.id === selectedTier && "ring-2 ring-primary/20"
             )}
             onClick={() => setSelectedTier(tier.id)}
           >
@@ -102,7 +104,7 @@ export default function EnterprisePage() {
                 <span className="text-4xl font-bold">{tier.price}</span>
                 <span className="text-muted-foreground">/month</span>
               </div>
-              <CardDescription className="mt-4">{tier.description}</CardDescription>
+              <CardDescription className="mt-4 min-h-[40px]">{tier.description}</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -126,12 +128,22 @@ export default function EnterprisePage() {
                   tier.id === selectedTier && !tier.popular && "border-white/50 bg-white/5"
                 )}
               >
-                {tier.id === selectedTier ? "Current Plan" : "Select Plan"}
+                {tier.id === selectedTier ? "Selected Plan" : "Select Plan"}
               </Button>
             </CardFooter>
           </Card>
         ))}
       </div>
+
+      {selectedTier === 'tier-starter' && (
+        <div className="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-start gap-3 max-w-2xl mx-auto">
+          <AlertCircle className="h-5 w-5 text-yellow-500 shrink-0 mt-0.5" />
+          <p className="text-sm text-yellow-200/80 leading-relaxed">
+            <span className="font-bold text-yellow-500">Trial Notice:</span> Your 3-day trial begins immediately upon activation. 
+            Build exports and deployment nodes will remain locked until your first successful monthly payment of $10.00 is verified.
+          </p>
+        </div>
+      )}
 
       <Card className="glass-panel border-white/5 bg-gradient-to-r from-background via-primary/5 to-background p-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
@@ -152,5 +164,3 @@ export default function EnterprisePage() {
     </div>
   )
 }
-
-import { cn } from "@/lib/utils"
