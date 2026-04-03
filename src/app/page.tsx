@@ -30,6 +30,7 @@ export default function LandingPage() {
                 fill 
                 className="object-contain"
                 unoptimized
+                suppressHydrationWarning
               />
             )}
           </div>
@@ -82,6 +83,7 @@ export default function LandingPage() {
               fill 
               className="object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-1000"
               data-ai-hint={heroImg.imageHint}
+              suppressHydrationWarning
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#191B1C] via-transparent to-transparent" />
@@ -164,6 +166,7 @@ export default function LandingPage() {
                 fill 
                 className="object-contain"
                 unoptimized
+                suppressHydrationWarning
               />
             )}
           </div>

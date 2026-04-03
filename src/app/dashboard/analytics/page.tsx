@@ -21,6 +21,7 @@ import {
 } from "recharts"
 import { Globe, Shield, Zap, TrendingUp, Users, Clock, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 const countryData = [
   { name: "USA", value: 45 },
@@ -42,8 +43,13 @@ const generateActivityData = () => [
 ]
 
 export default function AnalyticsDeepDive() {
-  const [activityData, setActivityData] = useState(generateActivityData())
+  const [activityData, setActivityData] = useState<any[]>([])
   const [isRefreshing, setIsRefreshing] = useState(false)
+
+  useEffect(() => {
+    // Generate initial data on mount to avoid hydration mismatch
+    setActivityData(generateActivityData())
+  }, [])
 
   const handleRefresh = () => {
     setIsRefreshing(true)
@@ -88,30 +94,36 @@ export default function AnalyticsDeepDive() {
           </CardHeader>
           <CardContent>
             <div className="h-[350px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={activityData}>
-                  <defs>
-                    <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                  <XAxis dataKey="time" stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: '#191B1C', borderColor: '#ffffff10', borderRadius: '8px' }}
-                  />
-                  <Area 
-                    type="monotone" 
-                    dataKey="active" 
-                    stroke="hsl(var(--primary))" 
-                    fillOpacity={1} 
-                    fill="url(#colorActive)" 
-                    strokeWidth={4}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+              {activityData.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={activityData}>
+                    <defs>
+                      <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
+                    <XAxis dataKey="time" stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: '#191B1C', borderColor: '#ffffff10', borderRadius: '8px' }}
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="active" 
+                      stroke="hsl(var(--primary))" 
+                      fillOpacity={1} 
+                      fill="url(#colorActive)" 
+                      strokeWidth={4}
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="h-full w-full flex items-center justify-center text-muted-foreground">
+                  Loading activity data...
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
