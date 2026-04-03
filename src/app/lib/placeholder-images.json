@@ -1,22 +1,35 @@
+
 {
   "placeholderImages": [
     {
-      "id": "hero-abstract",
-      "description": "Abstract digital connection lines",
-      "imageUrl": "https://picsum.photos/seed/ongo1/1200/800",
-      "imageHint": "abstract technology"
+      "id": "hero-bg",
+      "description": "High-tech abstract background with glowing neural networks",
+      "imageUrl": "https://picsum.photos/seed/ongo_hero/1920/1080",
+      "imageHint": "tech abstract"
     },
     {
-      "id": "avatar-influencer",
-      "description": "Modern profile of a content creator",
-      "imageUrl": "https://picsum.photos/seed/influencer1/200/200",
-      "imageHint": "portrait photography"
+      "id": "auth-visual",
+      "description": "Biometric security interface concept",
+      "imageUrl": "https://picsum.photos/seed/ongo_auth/800/600",
+      "imageHint": "security fingerprint"
     },
     {
-      "id": "social-preview",
-      "description": "Mockup of a social media post",
-      "imageUrl": "https://picsum.photos/seed/social1/600/400",
-      "imageHint": "social media"
+      "id": "social-nexus",
+      "description": "Global connectivity nodes and data streams",
+      "imageUrl": "https://picsum.photos/seed/ongo_social/800/600",
+      "imageHint": "global connection"
+    },
+    {
+      "id": "ai-spark",
+      "description": "Artificial intelligence spark of creativity",
+      "imageUrl": "https://picsum.photos/seed/ongo_ai/800/600",
+      "imageHint": "ai light"
+    },
+    {
+      "id": "avatar-pro",
+      "description": "Professional portrait for a tech entrepreneur",
+      "imageUrl": "https://picsum.photos/seed/ongo_user/200/200",
+      "imageHint": "professional portrait"
     }
   ]
 }

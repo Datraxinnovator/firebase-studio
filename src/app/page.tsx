@@ -1,8 +1,16 @@
+
+"use client"
+
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Database, Shield, Zap, Sparkles, Lock, Globe, ShieldCheck } from "lucide-react"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { cn } from "@/lib/utils"
 
 export default function LandingPage() {
+  const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
+
   return (
     <div className="min-h-screen bg-[#191B1C] text-white overflow-hidden selection:bg-primary selection:text-background scroll-smooth">
       {/* Decorative Blur */}
@@ -45,7 +53,7 @@ export default function LandingPage() {
           and high-impact social media influencer engines in one unified interface.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col sm:flex-row gap-4 mb-20">
           <Link href="/dashboard">
             <Button className="bg-primary text-background hover:bg-primary/90 glow-primary h-14 px-10 text-lg font-bold">
               Get Started for Free <ArrowRight className="ml-2 h-5 w-5" />
@@ -54,6 +62,26 @@ export default function LandingPage() {
           <Button variant="outline" className="border-white/10 h-14 px-10 text-lg font-bold hover:bg-white/5">
             Book a Demo
           </Button>
+        </div>
+
+        {/* Hero Visual */}
+        <div className="relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden aspect-video border border-white/10 shadow-2xl">
+          {heroImg && (
+            <Image 
+              src={heroImg.imageUrl} 
+              alt={heroImg.description} 
+              fill 
+              className="object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-1000"
+              data-ai-hint={heroImg.imageHint}
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#191B1C] via-transparent to-transparent" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="p-8 glass-panel rounded-2xl border-primary/20 max-w-md animate-glow">
+              <h3 className="text-2xl font-headline font-bold mb-2">Real-time Node Monitoring</h3>
+              <p className="text-sm text-muted-foreground">Systems operational in 18 regions across the globe.</p>
+            </div>
+          </div>
         </div>
 
         {/* Feature Grid */}
@@ -140,5 +168,3 @@ function Badge({ className, children }: { className?: string; children: React.Re
     </div>
   )
 }
-
-import { cn } from "@/lib/utils"

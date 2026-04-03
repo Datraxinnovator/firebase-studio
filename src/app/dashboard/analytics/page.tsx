@@ -1,6 +1,7 @@
 
 "use client"
 
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { 
   BarChart, 
@@ -14,9 +15,12 @@ import {
   Line,
   PieChart,
   Pie,
-  Cell
+  Cell,
+  AreaChart,
+  Area
 } from "recharts"
-import { Globe, Shield, Zap, TrendingUp, Users, Clock } from "lucide-react"
+import { Globe, Shield, Zap, TrendingUp, Users, Clock, RefreshCw } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const countryData = [
   { name: "USA", value: 45 },
@@ -28,16 +32,27 @@ const countryData = [
 
 const COLORS = ['hsl(var(--primary))', 'hsl(var(--accent))', '#3b82f6', '#10b981', '#f59e0b']
 
-const activityData = [
-  { time: "00:00", active: 200 },
-  { time: "04:00", active: 150 },
-  { time: "08:00", active: 800 },
-  { time: "12:00", active: 1200 },
-  { time: "16:00", active: 1500 },
-  { time: "20:00", active: 900 },
+const generateActivityData = () => [
+  { time: "00:00", active: Math.floor(Math.random() * 500) + 200 },
+  { time: "04:00", active: Math.floor(Math.random() * 500) + 150 },
+  { time: "08:00", active: Math.floor(Math.random() * 1000) + 800 },
+  { time: "12:00", active: Math.floor(Math.random() * 1000) + 1200 },
+  { time: "16:00", active: Math.floor(Math.random() * 1000) + 1500 },
+  { time: "20:00", active: Math.floor(Math.random() * 500) + 900 },
 ]
 
 export default function AnalyticsDeepDive() {
+  const [activityData, setActivityData] = useState(generateActivityData())
+  const [isRefreshing, setIsRefreshing] = useState(false)
+
+  const handleRefresh = () => {
+    setIsRefreshing(true)
+    setTimeout(() => {
+      setActivityData(generateActivityData())
+      setIsRefreshing(false)
+    }, 800)
+  }
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -46,8 +61,18 @@ export default function AnalyticsDeepDive() {
           <p className="text-muted-foreground">Advanced heuristics and geographic distribution data.</p>
         </div>
         <div className="flex gap-2">
-          <div className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-primary">
-            REAL-TIME DATA STREAM
+          <Button 
+            variant="outline" 
+            size="sm" 
+            className="border-white/10 bg-white/5"
+            onClick={handleRefresh}
+          >
+            <RefreshCw className={cn("h-4 w-4 mr-2", isRefreshing && "animate-spin")} />
+            Sync Data
+          </Button>
+          <div className="px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 text-xs font-bold text-primary flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+            LIVE DATA STREAM
           </div>
         </div>
       </div>
@@ -64,22 +89,28 @@ export default function AnalyticsDeepDive() {
           <CardContent>
             <div className="h-[350px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={activityData}>
+                <AreaChart data={activityData}>
+                  <defs>
+                    <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
                   <XAxis dataKey="time" stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
                   <YAxis stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
                   <Tooltip 
                     contentStyle={{ backgroundColor: '#191B1C', borderColor: '#ffffff10', borderRadius: '8px' }}
                   />
-                  <Line 
+                  <Area 
                     type="monotone" 
                     dataKey="active" 
                     stroke="hsl(var(--primary))" 
-                    strokeWidth={4} 
-                    dot={{ fill: 'hsl(var(--primary))', r: 4 }}
-                    activeDot={{ r: 8, strokeWidth: 0 }}
+                    fillOpacity={1} 
+                    fill="url(#colorActive)" 
+                    strokeWidth={4}
                   />
-                </LineChart>
+                </AreaChart>
               </ResponsiveContainer>
             </div>
           </CardContent>
@@ -136,7 +167,7 @@ export default function AnalyticsDeepDive() {
           { label: "New Connects", value: "1,204", icon: Users, trend: "up" },
           { label: "Avg Response", value: "24ms", icon: Clock, trend: "down" },
         ].map((stat, i) => (
-          <Card key={i} className="glass-panel border-white/5">
+          <Card key={i} className="glass-panel border-white/5 transition-transform hover:scale-[1.02]">
             <CardContent className="pt-6">
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-white/5">
