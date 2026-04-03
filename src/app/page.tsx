@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -19,7 +18,7 @@ export default function LandingPage() {
   if (!mounted) return null
 
   return (
-    <div className="min-h-screen bg-[#191B1C] text-white overflow-hidden selection:bg-primary selection:text-background scroll-smooth">
+    <div className="min-h-screen bg-background text-white overflow-hidden selection:bg-primary selection:text-background scroll-smooth">
       {/* Decorative Blur */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[120px]" />
@@ -32,7 +31,7 @@ export default function LandingPage() {
             {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
-                alt="Ongo-Ki Logo" 
+                alt="DKI AI STUDIO Logo" 
                 fill 
                 className="object-contain"
                 unoptimized
@@ -40,7 +39,7 @@ export default function LandingPage() {
               />
             )}
           </div>
-          <span className="font-headline font-bold text-2xl tracking-tight">ONGO-KI</span>
+          <span className="font-headline font-bold text-2xl tracking-tight">DKI AI STUDIO</span>
         </Link>
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <Link href="#features" className="hover:text-primary transition-colors">Features</Link>
@@ -67,11 +66,11 @@ export default function LandingPage() {
         </h1>
         
         <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed">
-          Ongo-Ki Studio provides a comprehensive suite for building robust authentication systems 
+          DKI AI Studio provides a comprehensive suite for building robust authentication systems 
           and high-impact social media influencer engines in one unified interface.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 mb-20">
+        <div className="flex flex-col sm:row gap-4 mb-20">
           <Link href="/dashboard">
             <Button className="bg-primary text-background hover:bg-primary/90 glow-primary h-14 px-10 text-lg font-bold">
               Get Started for Free <ArrowRight className="ml-2 h-5 w-5" />
@@ -83,13 +82,13 @@ export default function LandingPage() {
         </div>
 
         {/* Hero Visual */}
-        <div className="relative w-full max-w-6xl mx-auto rounded-[3rem] overflow-hidden aspect-video border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12 group">
+        <div className="relative w-full max-w-4xl mx-auto rounded-[3rem] overflow-hidden aspect-square border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12 group">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-50" />
           {logoImg && (
             <div className="relative w-64 h-64 lg:w-[450px] lg:h-[450px] animate-glow transition-transform duration-700 group-hover:scale-105">
               <Image 
                 src={logoImg.imageUrl} 
-                alt="Ongo-Ki Iconic Logo" 
+                alt="DKI AI STUDIO Iconic Logo" 
                 fill 
                 className="object-contain"
                 unoptimized
@@ -97,7 +96,7 @@ export default function LandingPage() {
               />
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#191B1C] via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 w-full max-w-md px-4">
             <div className="p-6 glass-panel rounded-2xl border-primary/20 backdrop-blur-xl">
               <h3 className="text-2xl font-headline font-bold mb-2 text-center">Engine Core Operational</h3>
@@ -142,7 +141,7 @@ export default function LandingPage() {
               <Lock className="h-64 w-64 text-primary" />
             </div>
             <div className="relative z-10 max-w-2xl">
-              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/20 px-4 py-1 text-xs font-semibold text-primary mb-6">FORTIFIED BY ONGO-KI</div>
+              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/20 px-4 py-1 text-xs font-semibold text-primary mb-6">FORTIFIED BY DKI AI STUDIO</div>
               <h2 className="text-4xl lg:text-5xl font-headline font-bold mb-6">Uncompromising Security Protocols</h2>
               <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
                 Our infrastructure is built on a foundation of zero-trust architecture. From multi-layered encryption to 
@@ -173,7 +172,7 @@ export default function LandingPage() {
             {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
-                alt="Ongo-Ki Logo" 
+                alt="DKI AI STUDIO Logo" 
                 fill 
                 className="object-contain"
                 unoptimized
@@ -181,13 +180,13 @@ export default function LandingPage() {
               />
             )}
           </div>
-          <span className="font-headline font-bold text-lg tracking-tight">ONGO-KI</span>
+          <span className="font-headline font-bold text-lg tracking-tight">DKI AI STUDIO</span>
         </Link>
-        <p className="text-sm text-muted-foreground">© 2024 Ongo-Ki Technologies. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">© 2024 DKI AI Studio Technologies. All rights reserved.</p>
         <div className="flex gap-8 text-sm text-muted-foreground">
-          <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-          <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-          <Link href="/dashboard/help" className="hover:text-white transition-colors">Docs</Link>
+          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
+          <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
+          <Link href="/dashboard/help" className="hover:text-primary transition-colors">Docs</Link>
         </div>
       </footer>
     </div>

@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -7,7 +6,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react"
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#191B1C] text-white p-6 lg:p-20">
+    <div className="min-h-screen bg-background text-white p-6 lg:p-20">
       <div className="max-w-4xl mx-auto space-y-12">
         <Link href="/">
           <Button variant="ghost" className="mb-8 hover:bg-white/5">
@@ -26,7 +25,7 @@ export default function PrivacyPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-headline font-bold text-white">1. Data Sovereignty</h2>
             <p>
-              At Ongo-Ki, we believe in absolute data sovereignty. Your user data is encrypted at the edge and never stored in plain text. We utilize zero-knowledge proofs where possible to verify identity without exposing sensitive attributes.
+              At DKI AI Studio, we believe in absolute data sovereignty. Your user data is encrypted at the edge and never stored in plain text. We utilize zero-knowledge proofs where possible to verify identity without exposing sensitive attributes.
             </p>
           </section>
 
@@ -40,7 +39,7 @@ export default function PrivacyPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-headline font-bold text-white">3. Third-Party Nodes</h2>
             <p>
-              When connecting social nodes (Instagram, Twitter, etc.), you are subject to their respective privacy policies. Ongo-Ki serves as a secure bridge, only accessing permissions you explicitly grant via the Social Nexus.
+              When connecting social nodes (Instagram, Twitter, etc.), you are subject to their respective privacy policies. DKI AI Studio serves as a secure bridge, only accessing permissions you explicitly grant via the Social Nexus.
             </p>
           </section>
 

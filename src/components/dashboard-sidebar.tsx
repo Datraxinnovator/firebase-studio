@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -13,7 +12,6 @@ import {
   Zap, 
   BarChart3, 
   Settings,
-  Database,
   ShieldCheck,
   Home
 } from "lucide-react"
@@ -54,7 +52,7 @@ export function DashboardSidebar() {
             {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
-                alt="Ongo-Ki Logo" 
+                alt="DKI AI STUDIO Logo" 
                 fill 
                 className="object-contain"
                 unoptimized
@@ -64,7 +62,7 @@ export function DashboardSidebar() {
           </div>
           <div>
             <h1 className="font-headline font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
-              ONGO-KI
+              DKI AI STUDIO
             </h1>
             <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Studio Engine</p>
           </div>
@@ -141,7 +139,7 @@ export function DashboardSidebar() {
       <SidebarFooter className="p-6 border-t border-white/5">
         <div className="flex items-center gap-3 px-2">
           <div className="h-8 w-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center">
-            <span className="text-xs font-bold text-accent">OK</span>
+            <span className="text-xs font-bold text-accent">DK</span>
           </div>
           <div className="flex-1 overflow-hidden">
             <p className="text-sm font-semibold truncate">Dev User</p>

@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ongo-Ki Studio | Advanced Auth & Social Engine',
+  title: 'DKI AI STUDIO | Advanced Auth & Social Engine',
   description: 'The ultimate divine tech for building authentication and social media systems.',
 };
 

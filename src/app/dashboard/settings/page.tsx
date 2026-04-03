@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react"
@@ -54,7 +53,7 @@ export default function SettingsPage() {
           </div>
           <div className="space-y-2">
             <Label>Organization Name</Label>
-            <Input placeholder="Ongo-Ki Technologies" className="bg-background border-white/10" />
+            <Input placeholder="DKI AI Studio Technologies" className="bg-background border-white/10" />
           </div>
           <Button 
             className="bg-primary text-background font-bold px-8"
