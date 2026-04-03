@@ -6,9 +6,17 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Shield, Zap, Sparkles, Lock, Globe, ShieldCheck } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { useEffect, useState } from "react"
 
 export default function LandingPage() {
+  const [mounted, setMounted] = useState(false)
   const logoImg = PlaceHolderImages.find(img => img.id === 'iconic-logo');
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null
 
   return (
     <div className="min-h-screen bg-[#191B1C] text-white overflow-hidden selection:bg-primary selection:text-background scroll-smooth">
