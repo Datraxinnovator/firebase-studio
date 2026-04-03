@@ -1,10 +1,11 @@
+
 {
   "placeholderImages": [
     {
       "id": "hero-bg",
       "description": "Ongo-Ki Iconic Logo PNG Hero",
-      "imageUrl": "https://mega.nz/file/FXMHFI6Q#Q0UR5PD7ndYRL1RiOI958sfLTzlWgof2hh4zxC355ec",
-      "imageHint": "brand logo"
+      "imageUrl": "https://picsum.photos/seed/ongo_hero/1200/800",
+      "imageHint": "tech background"
     },
     {
       "id": "auth-visual",
@@ -33,8 +34,8 @@
     {
       "id": "iconic-logo",
       "description": "Ongo-Ki Iconic Logo PNG",
-      "imageUrl": "https://mega.nz/file/FXMHFI6Q#Q0UR5PD7ndYRL1RiOI958sfLTzlWgof2hh4zxC355ec",
-      "imageHint": "brand logo"
+      "imageUrl": "https://picsum.photos/seed/ongo_logo/400/400",
+      "imageHint": "abstract logo"
     }
   ]
 }

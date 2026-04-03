@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -50,7 +51,7 @@ export default function LandingPage() {
       <main className="relative z-10 flex flex-col items-center justify-center text-center px-6 lg:px-20 pt-20 pb-32">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-8 animate-bounce">
           <Sparkles className="h-3 w-3" />
-          V1.2 PNG Optimized
+          V1.2 Engine Active
         </div>
         
         <h1 className="text-5xl lg:text-8xl font-headline font-bold max-w-5xl leading-[1.1] tracking-tight mb-8">
@@ -73,7 +74,7 @@ export default function LandingPage() {
           </Button>
         </div>
 
-        {/* Hero Visual - Centered PNG Logo */}
+        {/* Hero Visual - Centered PNG Logo centerpiece */}
         <div className="relative w-full max-w-6xl mx-auto rounded-[3rem] overflow-hidden aspect-video border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12 group">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-50" />
           {logoImg && (
