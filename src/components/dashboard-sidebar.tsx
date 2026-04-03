@@ -58,6 +58,7 @@ export function DashboardSidebar() {
                 fill 
                 className="object-contain"
                 unoptimized
+                suppressHydrationWarning
               />
             )}
           </div>

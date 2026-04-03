@@ -89,8 +89,8 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#191B1C] via-transparent to-transparent" />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="p-8 glass-panel rounded-2xl border-primary/20 max-w-md animate-glow">
-              <h3 className="text-2xl font-headline font-bold mb-2">Real-time Node Monitoring</h3>
-              <p className="text-sm text-muted-foreground">Systems operational in 18 regions across the globe.</p>
+              <h3 className="text-2xl font-headline font-bold mb-2 text-center">Real-time Node Monitoring</h3>
+              <p className="text-sm text-muted-foreground text-center">Systems operational in 18 regions across the globe.</p>
             </div>
           </div>
         </div>
