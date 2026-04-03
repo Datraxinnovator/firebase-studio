@@ -4,9 +4,8 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Database, Shield, Zap, Sparkles, Lock, Globe, ShieldCheck } from "lucide-react"
+import { ArrowRight, Shield, Zap, Sparkles, Lock, Globe, ShieldCheck } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
-import { cn } from "@/lib/utils"
 
 export default function LandingPage() {
   const logoImg = PlaceHolderImages.find(img => img.id === 'iconic-logo');
@@ -40,11 +39,13 @@ export default function LandingPage() {
           <Link href="#security" className="hover:text-primary transition-colors">Security</Link>
           <Link href="/dashboard/enterprise" className="hover:text-primary transition-colors">Enterprise</Link>
         </div>
-        <Link href="/dashboard">
-          <Button className="bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold px-6">
-            Enter Studio
-          </Button>
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/dashboard">
+            <Button className="bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold px-6">
+              Enter Studio
+            </Button>
+          </Link>
+        </div>
       </nav>
 
       <main className="relative z-10 flex flex-col items-center justify-center text-center px-6 lg:px-20 pt-20 pb-32">
@@ -73,10 +74,11 @@ export default function LandingPage() {
           </Button>
         </div>
 
-        {/* Hero Visual */}
-        <div className="relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden aspect-video border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12">
+        {/* Hero Visual - Centered Logo */}
+        <div className="relative w-full max-w-6xl mx-auto rounded-[3rem] overflow-hidden aspect-video border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12 group">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-50" />
           {logoImg && (
-            <div className="relative w-64 h-64 lg:w-96 lg:h-96 animate-glow">
+            <div className="relative w-64 h-64 lg:w-96 lg:h-96 animate-glow transition-transform duration-700 group-hover:scale-105">
               <Image 
                 src={logoImg.imageUrl} 
                 alt="Ongo-Ki Iconic Logo" 
@@ -90,8 +92,8 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#191B1C] via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 w-full max-w-md px-4">
             <div className="p-6 glass-panel rounded-2xl border-primary/20 backdrop-blur-xl">
-              <h3 className="text-2xl font-headline font-bold mb-2 text-center">Real-time Node Monitoring</h3>
-              <p className="text-sm text-muted-foreground text-center">Systems operational in 18 regions across the globe.</p>
+              <h3 className="text-2xl font-headline font-bold mb-2 text-center">Engine Core Operational</h3>
+              <p className="text-sm text-muted-foreground text-center">Divine tech synchronized across 18 global regions.</p>
             </div>
           </div>
         </div>
