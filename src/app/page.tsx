@@ -82,7 +82,7 @@ export default function LandingPage() {
           </Button>
         </div>
 
-        {/* Hero Visual - Centered PNG Logo centerpiece */}
+        {/* Hero Visual */}
         <div className="relative w-full max-w-6xl mx-auto rounded-[3rem] overflow-hidden aspect-video border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12 group">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-50" />
           {logoImg && (
@@ -185,8 +185,8 @@ export default function LandingPage() {
         </Link>
         <p className="text-sm text-muted-foreground">© 2024 Ongo-Ki Technologies. All rights reserved.</p>
         <div className="flex gap-8 text-sm text-muted-foreground">
-          <Link href="#" className="hover:text-white transition-colors">Privacy</Link>
-          <Link href="#" className="hover:text-white transition-colors">Terms</Link>
+          <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+          <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
           <Link href="/dashboard/help" className="hover:text-white transition-colors">Docs</Link>
         </div>
       </footer>
