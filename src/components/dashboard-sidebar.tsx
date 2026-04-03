@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { 
   LayoutDashboard, 
@@ -16,6 +17,7 @@ import {
   Home
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
 import {
   Sidebar,
   SidebarContent,
@@ -41,13 +43,26 @@ const menuItems = [
 
 export function DashboardSidebar() {
   const pathname = usePathname()
+  const logoImg = PlaceHolderImages.find(img => img.id === 'iconic-logo');
 
   return (
     <Sidebar className="border-r border-white/10 bg-card/30 backdrop-blur-xl">
       <SidebarHeader className="p-6">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center glow-primary">
-            <Database className="text-background h-6 w-6" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="h-10 w-10 relative rounded-xl overflow-hidden glow-primary transition-transform group-hover:scale-110">
+            {logoImg ? (
+              <Image 
+                src={logoImg.imageUrl} 
+                alt="Ongo-Ki Logo" 
+                fill 
+                className="object-contain"
+                unoptimized
+              />
+            ) : (
+              <div className="h-full w-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <Database className="text-background h-6 w-6" />
+              </div>
+            )}
           </div>
           <div>
             <h1 className="font-headline font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
@@ -55,7 +70,7 @@ export function DashboardSidebar() {
             </h1>
             <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium">Studio Engine</p>
           </div>
-        </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>

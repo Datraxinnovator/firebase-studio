@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -10,6 +9,7 @@ import { cn } from "@/lib/utils"
 
 export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
+  const logoImg = PlaceHolderImages.find(img => img.id === 'iconic-logo');
 
   return (
     <div className="min-h-screen bg-[#191B1C] text-white overflow-hidden selection:bg-primary selection:text-background scroll-smooth">
@@ -20,12 +20,24 @@ export default function LandingPage() {
       </div>
 
       <nav className="relative z-50 flex items-center justify-between px-6 lg:px-20 py-8">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center glow-primary">
-            <Database className="text-background h-6 w-6" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="h-10 w-10 relative rounded-xl overflow-hidden glow-primary transition-transform group-hover:scale-110">
+            {logoImg ? (
+              <Image 
+                src={logoImg.imageUrl} 
+                alt="Ongo-Ki Logo" 
+                fill 
+                className="object-contain"
+                unoptimized
+              />
+            ) : (
+              <div className="h-full w-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <Database className="text-background h-6 w-6" />
+              </div>
+            )}
           </div>
           <span className="font-headline font-bold text-2xl tracking-tight">ONGO-KI</span>
-        </div>
+        </Link>
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <Link href="#features" className="hover:text-primary transition-colors">Features</Link>
           <Link href="#security" className="hover:text-primary transition-colors">Security</Link>
@@ -146,10 +158,22 @@ export default function LandingPage() {
       </main>
 
       <footer className="relative z-10 border-t border-white/5 py-12 px-6 lg:px-20 flex flex-col md:flex-row justify-between items-center gap-8 bg-background/50">
-        <div className="flex items-center gap-2">
-          <Database className="text-primary h-5 w-5" />
+        <Link href="/" className="flex items-center gap-2 group">
+          <div className="h-8 w-8 relative rounded-lg overflow-hidden transition-transform group-hover:scale-110">
+            {logoImg ? (
+              <Image 
+                src={logoImg.imageUrl} 
+                alt="Ongo-Ki Logo" 
+                fill 
+                className="object-contain"
+                unoptimized
+              />
+            ) : (
+              <Database className="text-primary h-5 w-5" />
+            )}
+          </div>
           <span className="font-headline font-bold text-lg tracking-tight">ONGO-KI</span>
-        </div>
+        </Link>
         <p className="text-sm text-muted-foreground">© 2024 Ongo-Ki Technologies. All rights reserved.</p>
         <div className="flex gap-8 text-sm text-muted-foreground">
           <Link href="#" className="hover:text-white transition-colors">Privacy</Link>

@@ -1,4 +1,3 @@
-
 {
   "placeholderImages": [
     {
@@ -30,6 +29,12 @@
       "description": "Professional portrait for a tech entrepreneur",
       "imageUrl": "https://picsum.photos/seed/ongo_user/200/200",
       "imageHint": "professional portrait"
+    },
+    {
+      "id": "iconic-logo",
+      "description": "Ongo-Ki Iconic Logo",
+      "imageUrl": "https://drive.google.com/uc?id=13dsoeh9CJWFVui_YkKxFXWh0CGitaiqN",
+      "imageHint": "brand logo"
     }
   ]
 }
