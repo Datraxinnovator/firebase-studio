@@ -31,7 +31,7 @@ export default function LandingPage() {
             {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
-                alt="DKI AI STUDIO Logo" 
+                alt="ONGO-KI Logo" 
                 fill 
                 className="object-contain"
                 unoptimized
@@ -39,7 +39,7 @@ export default function LandingPage() {
               />
             )}
           </div>
-          <span className="font-headline font-bold text-2xl tracking-tight">DKI AI STUDIO</span>
+          <span className="font-headline font-bold text-2xl tracking-tight">ONGO-KI STUDIO</span>
         </Link>
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <Link href="#features" className="hover:text-primary transition-colors">Features</Link>
@@ -66,7 +66,7 @@ export default function LandingPage() {
         </h1>
         
         <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed">
-          DKI AI Studio provides a comprehensive suite for building robust authentication systems 
+          Ongo-Ki Studio provides a comprehensive suite for building robust authentication systems 
           and high-impact social media influencer engines in one unified interface.
         </p>
 
@@ -88,7 +88,7 @@ export default function LandingPage() {
             <div className="relative w-64 h-64 lg:w-[450px] lg:h-[450px] animate-glow transition-transform duration-700 group-hover:scale-105">
               <Image 
                 src={logoImg.imageUrl} 
-                alt="DKI AI STUDIO Iconic Logo" 
+                alt="ONGO-KI Iconic Logo" 
                 fill 
                 className="object-contain"
                 unoptimized
@@ -141,7 +141,7 @@ export default function LandingPage() {
               <Lock className="h-64 w-64 text-primary" />
             </div>
             <div className="relative z-10 max-w-2xl">
-              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/20 px-4 py-1 text-xs font-semibold text-primary mb-6">FORTIFIED BY DKI AI STUDIO</div>
+              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/20 px-4 py-1 text-xs font-semibold text-primary mb-6">FORTIFIED BY ONGO-KI</div>
               <h2 className="text-4xl lg:text-5xl font-headline font-bold mb-6">Uncompromising Security Protocols</h2>
               <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
                 Our infrastructure is built on a foundation of zero-trust architecture. From multi-layered encryption to 
@@ -172,7 +172,7 @@ export default function LandingPage() {
             {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
-                alt="DKI AI STUDIO Logo" 
+                alt="ONGO-KI Logo" 
                 fill 
                 className="object-contain"
                 unoptimized
@@ -180,9 +180,9 @@ export default function LandingPage() {
               />
             )}
           </div>
-          <span className="font-headline font-bold text-lg tracking-tight">DKI AI STUDIO</span>
+          <span className="font-headline font-bold text-lg tracking-tight">ONGO-KI STUDIO</span>
         </Link>
-        <p className="text-sm text-muted-foreground">© 2024 DKI AI Studio Technologies. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">© 2024 ONGO-KI Studio Technologies. All rights reserved.</p>
         <div className="flex gap-8 text-sm text-muted-foreground">
           <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
           <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>

@@ -25,7 +25,7 @@ export default function TermsPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-headline font-bold text-white">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using DKI AI Studio, you agree to be bound by these Terms of Service. If you do not agree to all of the terms and conditions, you may not access the service.
+              By accessing or using Ongo-Ki Studio, you agree to be bound by these Terms of Service. If you do not agree to all of the terms and conditions, you may not access the service.
             </p>
           </section>
 
@@ -39,7 +39,7 @@ export default function TermsPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-headline font-bold text-white">3. User Sovereignty</h2>
             <p>
-              You maintain full ownership of the data processed through your social nodes. DKI AI Studio acts as a secure processing layer, ensuring zero-trust integrity across your ecosystem.
+              You maintain full ownership of the data processed through your social nodes. Ongo-Ki Studio acts as a secure processing layer, ensuring zero-trust integrity across your ecosystem.
             </p>
           </section>
 
@@ -53,7 +53,7 @@ export default function TermsPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-headline font-bold text-white">5. Termination</h2>
             <p>
-              We reserve the right to suspend or terminate access to any node or account that violates these terms or threatens the stability of the global DKI AI Studio network.
+              We reserve the right to suspend or terminate access to any node or account that violates these terms or threatens the stability of the global Ongo-Ki Studio network.
             </p>
           </section>
 
