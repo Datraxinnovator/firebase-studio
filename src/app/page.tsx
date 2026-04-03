@@ -62,7 +62,7 @@ export default function LandingPage() {
         </div>
         
         <h1 className="text-5xl lg:text-8xl font-headline font-bold max-w-5xl leading-[1.1] tracking-tight mb-8">
-          The Divine Engine for <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary animate-gradient">Auth & Social</span>
+          The Divine Engine for <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary">Auth & Social</span>
         </h1>
         
         <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed">
@@ -70,7 +70,7 @@ export default function LandingPage() {
           and high-impact social media influencer engines in one unified interface.
         </p>
 
-        <div className="flex flex-col sm:row gap-4 mb-20">
+        <div className="flex flex-col sm:flex-row gap-4 mb-20">
           <Link href="/dashboard">
             <Button className="bg-primary text-background hover:bg-primary/90 glow-primary h-14 px-10 text-lg font-bold">
               Get Started for Free <ArrowRight className="ml-2 h-5 w-5" />
