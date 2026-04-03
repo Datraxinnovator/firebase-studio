@@ -3,8 +3,8 @@
     {
       "id": "hero-bg",
       "description": "Ongo-Ki Iconic Logo Hero",
-      "imageUrl": "https://mega.nz/file/1e1FSbaD#Q0UR5PD7ndYRL1RiOI958sfLTzlWgof2hh4zxC355ec",
-      "imageHint": "brand logo"
+      "imageUrl": "https://picsum.photos/seed/ongo_hero_logo/1200/800",
+      "imageHint": "tech background"
     },
     {
       "id": "auth-visual",
@@ -32,9 +32,9 @@
     },
     {
       "id": "iconic-logo",
-      "description": "Ongo-Ki Iconic Logo",
-      "imageUrl": "https://mega.nz/file/1e1FSbaD#Q0UR5PD7ndYRL1RiOI958sfLTzlWgof2hh4zxC355ec",
-      "imageHint": "brand logo"
+      "description": "Ongo-Ki Iconic Logo Mark",
+      "imageUrl": "https://picsum.photos/seed/ongo_logo_divine/400/400",
+      "imageHint": "abstract logo"
     }
   ]
 }
