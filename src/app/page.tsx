@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -21,8 +22,8 @@ export default function LandingPage() {
 
       <nav className="relative z-50 flex items-center justify-between px-6 lg:px-20 py-8">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="h-10 w-10 relative rounded-xl overflow-hidden glow-primary transition-transform group-hover:scale-110">
-            {logoImg ? (
+          <div className="h-10 w-10 relative rounded-xl overflow-hidden glow-primary transition-transform group-hover:scale-110 bg-gradient-to-br from-primary/10 to-accent/10">
+            {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
                 alt="Ongo-Ki Logo" 
@@ -30,10 +31,6 @@ export default function LandingPage() {
                 className="object-contain"
                 unoptimized
               />
-            ) : (
-              <div className="h-full w-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Database className="text-background h-6 w-6" />
-              </div>
             )}
           </div>
           <span className="font-headline font-bold text-2xl tracking-tight">ONGO-KI</span>
@@ -160,7 +157,7 @@ export default function LandingPage() {
       <footer className="relative z-10 border-t border-white/5 py-12 px-6 lg:px-20 flex flex-col md:flex-row justify-between items-center gap-8 bg-background/50">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="h-8 w-8 relative rounded-lg overflow-hidden transition-transform group-hover:scale-110">
-            {logoImg ? (
+            {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
                 alt="Ongo-Ki Logo" 
@@ -168,8 +165,6 @@ export default function LandingPage() {
                 className="object-contain"
                 unoptimized
               />
-            ) : (
-              <Database className="text-primary h-5 w-5" />
             )}
           </div>
           <span className="font-headline font-bold text-lg tracking-tight">ONGO-KI</span>

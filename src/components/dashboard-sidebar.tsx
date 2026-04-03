@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -49,8 +50,8 @@ export function DashboardSidebar() {
     <Sidebar className="border-r border-white/10 bg-card/30 backdrop-blur-xl">
       <SidebarHeader className="p-6">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="h-10 w-10 relative rounded-xl overflow-hidden glow-primary transition-transform group-hover:scale-110">
-            {logoImg ? (
+          <div className="h-10 w-10 relative rounded-xl overflow-hidden glow-primary transition-transform group-hover:scale-110 bg-gradient-to-br from-primary/10 to-accent/10">
+            {logoImg && (
               <Image 
                 src={logoImg.imageUrl} 
                 alt="Ongo-Ki Logo" 
@@ -58,10 +59,6 @@ export function DashboardSidebar() {
                 className="object-contain"
                 unoptimized
               />
-            ) : (
-              <div className="h-full w-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Database className="text-background h-6 w-6" />
-              </div>
             )}
           </div>
           <div>

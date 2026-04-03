@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "High-tech abstract background with glowing neural networks",
+      "imageUrl": "https://picsum.photos/seed/ongo_hero/1920/1080",
+      "imageHint": "tech abstract"
+    },
+    {
+      "id": "auth-visual",
+      "description": "Biometric security interface concept",
+      "imageUrl": "https://picsum.photos/seed/ongo_auth/800/600",
+      "imageHint": "security fingerprint"
+    },
+    {
+      "id": "social-nexus",
+      "description": "Global connectivity nodes and data streams",
+      "imageUrl": "https://picsum.photos/seed/ongo_social/800/600",
+      "imageHint": "global connection"
+    },
+    {
+      "id": "ai-spark",
+      "description": "Artificial intelligence spark of creativity",
+      "imageUrl": "https://picsum.photos/seed/ongo_ai/800/600",
+      "imageHint": "ai light"
+    },
+    {
+      "id": "avatar-pro",
+      "description": "Professional portrait for a tech entrepreneur",
+      "imageUrl": "https://picsum.photos/seed/ongo_user/200/200",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "iconic-logo",
+      "description": "Ongo-Ki Iconic Logo",
+      "imageUrl": "https://drive.google.com/uc?id=13dsoeh9CJWFVui_YkKxFXWh0CGitaiqN",
+      "imageHint": "brand logo"
+    }
+  ]
 }
