@@ -3,9 +3,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "High-tech abstract background with glowing neural networks",
-      "imageUrl": "https://picsum.photos/seed/ongo_hero/1920/1080",
-      "imageHint": "tech abstract"
+      "description": "Ongo-Ki Iconic Logo Hero",
+      "imageUrl": "https://drive.google.com/uc?id=13dsoeh9CJWFVui_YkKxFXWh0CGitaiqN",
+      "imageHint": "brand logo"
     },
     {
       "id": "auth-visual",

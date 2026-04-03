@@ -9,7 +9,6 @@ import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { cn } from "@/lib/utils"
 
 export default function LandingPage() {
-  const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
   const logoImg = PlaceHolderImages.find(img => img.id === 'iconic-logo');
 
   return (
@@ -75,20 +74,22 @@ export default function LandingPage() {
         </div>
 
         {/* Hero Visual */}
-        <div className="relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden aspect-video border border-white/10 shadow-2xl">
-          {heroImg && (
-            <Image 
-              src={heroImg.imageUrl} 
-              alt={heroImg.description} 
-              fill 
-              className="object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-1000"
-              data-ai-hint={heroImg.imageHint}
-              suppressHydrationWarning
-            />
+        <div className="relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden aspect-video border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12">
+          {logoImg && (
+            <div className="relative w-64 h-64 lg:w-96 lg:h-96 animate-glow">
+              <Image 
+                src={logoImg.imageUrl} 
+                alt="Ongo-Ki Iconic Logo" 
+                fill 
+                className="object-contain"
+                unoptimized
+                suppressHydrationWarning
+              />
+            </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#191B1C] via-transparent to-transparent" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="p-8 glass-panel rounded-2xl border-primary/20 max-w-md animate-glow">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#191B1C] via-transparent to-transparent pointer-events-none" />
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 w-full max-w-md px-4">
+            <div className="p-6 glass-panel rounded-2xl border-primary/20 backdrop-blur-xl">
               <h3 className="text-2xl font-headline font-bold mb-2 text-center">Real-time Node Monitoring</h3>
               <p className="text-sm text-muted-foreground text-center">Systems operational in 18 regions across the globe.</p>
             </div>
@@ -131,7 +132,7 @@ export default function LandingPage() {
               <Lock className="h-64 w-64 text-primary" />
             </div>
             <div className="relative z-10 max-w-2xl">
-              <Badge className="bg-primary/20 text-primary border-primary/20 mb-6 px-4 py-1">FORTIFIED BY ONGO-KI</Badge>
+              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/20 px-4 py-1 text-xs font-semibold text-primary mb-6">FORTIFIED BY ONGO-KI</div>
               <h2 className="text-4xl lg:text-5xl font-headline font-bold mb-6">Uncompromising Security Protocols</h2>
               <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
                 Our infrastructure is built on a foundation of zero-trust architecture. From multi-layered encryption to 
@@ -179,14 +180,6 @@ export default function LandingPage() {
           <Link href="/dashboard/help" className="hover:text-white transition-colors">Docs</Link>
         </div>
       </footer>
-    </div>
-  )
-}
-
-function Badge({ className, children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <div className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", className)}>
-      {children}
     </div>
   )
 }
