@@ -16,7 +16,8 @@ import {
   ExternalLink,
   ShieldCheck,
   AlertCircle,
-  Loader2
+  Loader2,
+  CheckCircle2
 } from "lucide-react"
 
 const initialPlatforms = [
@@ -46,9 +47,9 @@ const initialPlatforms = [
     icon: Linkedin, 
     color: "text-blue-600", 
     bg: "bg-blue-600/10",
-    status: "disconnected",
-    handle: "-",
-    reach: "-"
+    status: "connected",
+    handle: "Ongo-Ki Studio",
+    reach: "4.1K"
   },
   { 
     id: "facebook", 
@@ -56,9 +57,9 @@ const initialPlatforms = [
     icon: Facebook, 
     color: "text-blue-800", 
     bg: "bg-blue-800/10",
-    status: "disconnected",
-    handle: "-",
-    reach: "-"
+    status: "connected",
+    handle: "OngoKi Official",
+    reach: "15.9K"
   },
   { 
     id: "youtube", 
@@ -66,9 +67,9 @@ const initialPlatforms = [
     icon: Youtube, 
     color: "text-red-500", 
     bg: "bg-red-500/10",
-    status: "pending",
-    handle: "OngoKi Official",
-    reach: "1.2K"
+    status: "connected",
+    handle: "Ongo-Ki Divine Tech",
+    reach: "2.8K"
   },
 ]
 
@@ -77,6 +78,8 @@ export default function SocialConnector() {
   const [platforms, setPlatforms] = useState(initialPlatforms)
   const [completing, setCompleting] = useState(false)
 
+  const allConnected = platforms.every(p => p.status === 'connected')
+
   const handleCompleteConnection = () => {
     setCompleting(true)
     setTimeout(() => {
@@ -84,9 +87,9 @@ export default function SocialConnector() {
       setPlatforms(prev => prev.map(p => p.id === 'youtube' ? { ...p, status: 'connected' } : p))
       toast({
         title: "Handshake Complete",
-        description: "YouTube node is now fully synchronized with your engine.",
+        description: "All nodes are now fully synchronized with your engine.",
       })
-    }, 2000)
+    }, 1500)
   }
 
   return (
@@ -120,7 +123,7 @@ export default function SocialConnector() {
                 <div>
                   <CardTitle className="font-headline font-bold">{platform.name}</CardTitle>
                   <CardDescription className="text-xs uppercase tracking-tighter">
-                    {platform.status === "connected" ? "ACTIVE NODE" : platform.status === "pending" ? "AWAITING SYNC" : "INACTIVE NODE"}
+                    {platform.status === "connected" ? "ACTIVE NODE" : "INACTIVE NODE"}
                   </CardDescription>
                 </div>
               </div>
@@ -179,25 +182,32 @@ export default function SocialConnector() {
         </Card>
       </div>
 
-      <Card className="glass-panel border-white/5 bg-gradient-to-r from-background via-accent/5 to-background">
+      <Card className="glass-panel border-white/5 bg-gradient-to-r from-background via-primary/5 to-background">
         <CardContent className="py-8 flex flex-col md:flex-row items-center gap-8">
-          <div className="h-20 w-20 rounded-2xl bg-accent/20 flex items-center justify-center glow-accent">
-            <AlertCircle className="h-10 w-10 text-accent" />
+          <div className={`h-20 w-20 rounded-2xl flex items-center justify-center transition-all duration-500 ${allConnected ? 'bg-primary/20 glow-primary' : 'bg-accent/20 glow-accent'}`}>
+            {allConnected ? (
+              <CheckCircle2 className="h-10 w-10 text-primary animate-in zoom-in" />
+            ) : (
+              <AlertCircle className="h-10 w-10 text-accent" />
+            )}
           </div>
           <div className="flex-1 space-y-2 text-center md:text-left">
-            <h3 className="text-2xl font-headline font-bold">Influencer Engine Status</h3>
+            <h3 className="text-2xl font-headline font-bold">
+              {allConnected ? "Influencer Engine Optimal" : "Influencer Engine Status"}
+            </h3>
             <p className="text-muted-foreground max-w-2xl">
-              Your social nodes are operating at 94% efficiency. One account (YouTube) is awaiting OAuth finalization. 
-              Click "Complete Connection" to finalize the secure handshake.
+              {allConnected 
+                ? "All social nodes are operating at 100% efficiency. Your divine reach is synchronized across all global regions." 
+                : "Your social nodes are operating at 94% efficiency. One or more accounts require sync finalization."}
             </p>
           </div>
           <Button 
-            className="bg-accent text-white hover:bg-accent/90 glow-accent font-bold px-8 py-6"
+            className={`font-bold px-8 py-6 transition-all duration-500 ${allConnected ? 'bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20' : 'bg-accent text-white hover:bg-accent/90 glow-accent'}`}
             onClick={handleCompleteConnection}
-            disabled={completing || platforms.find(p => p.id === 'youtube')?.status === 'connected'}
+            disabled={completing || allConnected}
           >
             {completing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
-            {platforms.find(p => p.id === 'youtube')?.status === 'connected' ? "Connection Verified" : "Complete Connection"}
+            {allConnected ? "All Systems Nominal" : "Complete Synchronization"}
           </Button>
         </CardContent>
       </Card>
