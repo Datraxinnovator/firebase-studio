@@ -18,7 +18,8 @@ import {
   AlertCircle,
   Loader2,
   CheckCircle2,
-  Lock
+  Lock,
+  RefreshCw
 } from "lucide-react"
 
 const initialPlatforms = [
@@ -83,6 +84,7 @@ export default function SocialConnector() {
   const { toast } = useToast()
   const [platforms, setPlatforms] = useState(initialPlatforms)
   const [completing, setCompleting] = useState(false)
+  const [verifyingId, setVerifyingId] = useState<string | null>(null)
 
   const allConnected = platforms.every(p => p.status === 'connected')
 
@@ -92,10 +94,21 @@ export default function SocialConnector() {
       setCompleting(false)
       setPlatforms(prev => prev.map(p => ({ ...p, status: 'connected' })))
       toast({
-        title: "Handshake Complete",
-        description: "All nodes are now fully synchronized with your engine using the latest security protocols.",
+        title: "Global Handshake Complete",
+        description: "All social nodes are now fully synchronized with your engine using the latest security protocols.",
       })
     }, 1500)
+  }
+
+  const handleProtocolVerify = (platformId: string, platformName: string) => {
+    setVerifyingId(platformId)
+    setTimeout(() => {
+      setVerifyingId(null)
+      toast({
+        title: `${platformName} Protocol Verified`,
+        description: "Encryption handshake and data residency parameters confirmed.",
+      })
+    }, 800)
   }
 
   return (
@@ -175,8 +188,15 @@ export default function SocialConnector() {
               <Button 
                 variant={platform.status === "connected" ? "outline" : "secondary"} 
                 className="w-full border-white/10 group-hover:bg-primary/10 group-hover:text-primary transition-all duration-300"
+                onClick={() => handleProtocolVerify(platform.id, platform.name)}
+                disabled={verifyingId === platform.id}
               >
-                {platform.status === "connected" ? "Protocol Settings" : "Connect Account"}
+                {verifyingId === platform.id ? (
+                  <RefreshCw className="h-3 w-3 mr-2 animate-spin" />
+                ) : (
+                  <Lock className="h-3 w-3 mr-2" />
+                )}
+                {verifyingId === platform.id ? "Verifying..." : "Protocol Settings"}
                 <ExternalLink className="h-3 w-3 ml-2" />
               </Button>
             </div>
@@ -211,7 +231,7 @@ export default function SocialConnector() {
             <p className="text-muted-foreground max-w-2xl">
               {allConnected 
                 ? "All social nodes are operating at 100% efficiency. Your divine reach and security protocols are synchronized across all global regions." 
-                : "Your social nodes are operating at 94% efficiency. One or more accounts require sync finalization and protocol verification."}
+                : "Your social nodes are operating below peak efficiency. One or more accounts require sync finalization and protocol verification."}
             </p>
           </div>
           <Button 
