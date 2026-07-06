@@ -29,6 +29,16 @@
     --chart-4: 221 83% 53%;
     --chart-5: 214 95% 39%;
     --radius: 0.75rem;
+
+    /* Sidebar Variables */
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 215 20% 65%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 222 47% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 222 47% 20%;
+    --sidebar-ring: 217 91% 60%;
   }
 }
 

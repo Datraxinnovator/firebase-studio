@@ -60,7 +60,7 @@ export function DashboardSidebar() {
               />
             )}
           </div>
-          <div>
+          <div className="group-data-[collapsible=icon]:hidden">
             <h1 className="font-headline font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
               ONGO-KI STUDIO
             </h1>
@@ -75,9 +75,9 @@ export function DashboardSidebar() {
             <SidebarMenu className="px-3">
               <SidebarMenuItem>
                 <SidebarMenuButton asChild className="hover:bg-white/5">
-                  <Link href="/" className="flex items-center gap-3 py-6">
+                  <Link href="/" className="flex items-center gap-3">
                     <Home className="h-5 w-5 text-muted-foreground" />
-                    <span className="font-medium">Exit to Home</span>
+                    <span className="font-medium group-data-[collapsible=icon]:hidden">Exit to Home</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -101,9 +101,9 @@ export function DashboardSidebar() {
                       pathname === item.href && "bg-primary/10 text-primary border-l-4 border-primary rounded-l-none"
                     )}
                   >
-                    <Link href={item.href} className="flex items-center gap-3 py-6">
+                    <Link href={item.href} className="flex items-center gap-3">
                       <item.icon className={cn("h-5 w-5", pathname === item.href ? "text-primary" : "text-muted-foreground")} />
-                      <span className="font-medium">{item.name}</span>
+                      <span className="font-medium group-data-[collapsible=icon]:hidden">{item.name}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -120,7 +120,7 @@ export function DashboardSidebar() {
                 <SidebarMenuButton asChild isActive={pathname === "/dashboard/settings"} className="hover:bg-white/5">
                   <Link href="/dashboard/settings" className="flex items-center gap-3">
                     <Settings className="h-5 w-5 text-muted-foreground" />
-                    <span className="font-medium">Settings</span>
+                    <span className="font-medium group-data-[collapsible=icon]:hidden">Settings</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -128,7 +128,7 @@ export function DashboardSidebar() {
                 <SidebarMenuButton asChild isActive={pathname === "/dashboard/help"} className="hover:bg-white/5">
                   <Link href="/dashboard/help" className="flex items-center gap-3">
                     <Zap className="h-5 w-5 text-accent" />
-                    <span className="font-medium">Documentation</span>
+                    <span className="font-medium group-data-[collapsible=icon]:hidden">Documentation</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -141,7 +141,7 @@ export function DashboardSidebar() {
           <div className="h-8 w-8 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center">
             <span className="text-xs font-bold text-accent">OK</span>
           </div>
-          <div className="flex-1 overflow-hidden">
+          <div className="flex-1 overflow-hidden group-data-[collapsible=icon]:hidden">
             <p className="text-sm font-semibold truncate">Dev User</p>
             <p className="text-[10px] text-muted-foreground truncate">pro-tier-v1.2</p>
           </div>
