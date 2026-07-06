@@ -4,38 +4,38 @@
     {
       "id": "hero-bg",
       "description": "Ongo-Ki Iconic 3D Render Hero",
-      "imageUrl": "https://picsum.photos/seed/3d-render-lPrxArPAdzc/1200/800",
-      "imageHint": "3d render"
+      "imageUrl": "https://picsum.photos/seed/divine_tech_hero/1200/800",
+      "imageHint": "3d render technology"
     },
     {
       "id": "auth-visual",
       "description": "Biometric security interface concept",
-      "imageUrl": "https://picsum.photos/seed/ongo_auth/800/600",
+      "imageUrl": "https://picsum.photos/seed/ongo_auth_secure/800/600",
       "imageHint": "security fingerprint"
     },
     {
       "id": "social-nexus",
       "description": "Global connectivity nodes and data streams",
-      "imageUrl": "https://picsum.photos/seed/ongo_social/800/600",
+      "imageUrl": "https://picsum.photos/seed/ongo_social_network/800/600",
       "imageHint": "global connection"
     },
     {
       "id": "ai-spark",
       "description": "Artificial intelligence spark of creativity",
-      "imageUrl": "https://picsum.photos/seed/ongo_ai/800/600",
+      "imageUrl": "https://picsum.photos/seed/ongo_ai_core/800/600",
       "imageHint": "ai light"
     },
     {
       "id": "avatar-pro",
       "description": "Professional portrait for a tech entrepreneur",
-      "imageUrl": "https://picsum.photos/seed/ongo_user/200/200",
+      "imageUrl": "https://picsum.photos/seed/ongo_user_profile/200/200",
       "imageHint": "professional portrait"
     },
     {
       "id": "iconic-logo",
-      "description": "Ongo-Ki Iconic Logo Mark",
-      "imageUrl": "https://picsum.photos/seed/ongo_logo/200/200",
-      "imageHint": "abstract logo"
+      "description": "Ongo-Ki Branded Iconic Logo",
+      "imageUrl": "https://picsum.photos/seed/ongo_ki_branded_logo/200/200",
+      "imageHint": "futuristic logo symbol"
     }
   ]
 }
