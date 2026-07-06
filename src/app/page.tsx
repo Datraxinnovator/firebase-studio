@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -81,32 +82,8 @@ export default function LandingPage() {
           </Button>
         </div>
 
-        {/* Hero Visual */}
-        <div className="relative w-full max-w-4xl mx-auto rounded-[3rem] overflow-hidden aspect-square border border-white/10 shadow-2xl bg-black/40 flex flex-col items-center justify-center p-12 group">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-50" />
-          {logoImg && (
-            <div className="relative w-64 h-64 lg:w-[450px] lg:h-[450px] animate-glow transition-transform duration-700 group-hover:scale-105">
-              <Image 
-                src={logoImg.imageUrl} 
-                alt="ONGO-KI Iconic Logo" 
-                fill 
-                className="object-contain"
-                unoptimized
-                suppressHydrationWarning
-              />
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 w-full max-w-md px-4">
-            <div className="p-6 glass-panel rounded-2xl border-primary/20 backdrop-blur-xl">
-              <h3 className="text-2xl font-headline font-bold mb-2 text-center">Engine Core Operational</h3>
-              <p className="text-sm text-muted-foreground text-center">Divine tech synchronized across 18 global regions.</p>
-            </div>
-          </div>
-        </div>
-
         {/* Feature Grid */}
-        <div id="features" className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-32 w-full max-w-6xl scroll-mt-24">
+        <div id="features" className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 w-full max-w-6xl scroll-mt-24">
           {[
             { 
               title: "Secure Auth Flows", 
