@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react"
@@ -83,7 +84,6 @@ export default function SocialConnector() {
     setCompleting(true)
     setTimeout(() => {
       setCompleting(false)
-      // Ensure all are set to connected
       setPlatforms(prev => prev.map(p => ({ ...p, status: 'connected' })))
       toast({
         title: "Handshake Complete",

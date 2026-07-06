@@ -3,9 +3,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Ongo-Ki Iconic Logo Hero",
-      "imageUrl": "https://picsum.photos/seed/ongo_hero_logo/1200/800",
-      "imageHint": "tech background"
+      "description": "Ongo-Ki Iconic 3D Render Hero",
+      "imageUrl": "https://picsum.photos/seed/3d-render-lPrxArPAdzc/1200/800",
+      "imageHint": "3d render"
     },
     {
       "id": "auth-visual",
