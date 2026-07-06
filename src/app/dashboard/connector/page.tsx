@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react"
@@ -84,7 +83,8 @@ export default function SocialConnector() {
     setCompleting(true)
     setTimeout(() => {
       setCompleting(false)
-      setPlatforms(prev => prev.map(p => p.id === 'youtube' ? { ...p, status: 'connected' } : p))
+      // Ensure all are set to connected
+      setPlatforms(prev => prev.map(p => ({ ...p, status: 'connected' })))
       toast({
         title: "Handshake Complete",
         description: "All nodes are now fully synchronized with your engine.",
