@@ -17,7 +17,8 @@ import {
   ShieldCheck,
   AlertCircle,
   Loader2,
-  CheckCircle2
+  CheckCircle2,
+  Lock
 } from "lucide-react"
 
 const initialPlatforms = [
@@ -29,7 +30,8 @@ const initialPlatforms = [
     bg: "bg-pink-500/10",
     status: "connected",
     handle: "@ongo_studio_dev",
-    reach: "12.4K"
+    reach: "12.4K",
+    protocol: "TLS 1.3 / AES-256"
   },
   { 
     id: "twitter", 
@@ -39,7 +41,8 @@ const initialPlatforms = [
     bg: "bg-blue-400/10",
     status: "connected",
     handle: "@ongo_studio",
-    reach: "8.2K"
+    reach: "8.2K",
+    protocol: "SSL Proxy / OAuth 2.1"
   },
   { 
     id: "linkedin", 
@@ -49,7 +52,8 @@ const initialPlatforms = [
     bg: "bg-blue-600/10",
     status: "connected",
     handle: "Ongo-Ki Studio",
-    reach: "4.1K"
+    reach: "4.1K",
+    protocol: "OpenID / RSA-4096"
   },
   { 
     id: "facebook", 
@@ -59,7 +63,8 @@ const initialPlatforms = [
     bg: "bg-blue-800/10",
     status: "connected",
     handle: "OngoKi Official",
-    reach: "15.9K"
+    reach: "15.9K",
+    protocol: "Graph API v18.0"
   },
   { 
     id: "youtube", 
@@ -69,7 +74,8 @@ const initialPlatforms = [
     bg: "bg-red-500/10",
     status: "connected",
     handle: "Ongo-Ki Divine Tech",
-    reach: "2.8K"
+    reach: "2.8K",
+    protocol: "Data V3 / JWT"
   },
 ]
 
@@ -87,7 +93,7 @@ export default function SocialConnector() {
       setPlatforms(prev => prev.map(p => ({ ...p, status: 'connected' })))
       toast({
         title: "Handshake Complete",
-        description: "All nodes are now fully synchronized with your engine.",
+        description: "All nodes are now fully synchronized with your engine using the latest security protocols.",
       })
     }, 1500)
   }
@@ -97,7 +103,7 @@ export default function SocialConnector() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl font-headline font-bold mb-2">Social Nexus</h2>
-          <p className="text-muted-foreground">Manage your cross-platform digital identity and connection security.</p>
+          <p className="text-muted-foreground">Manage your cross-platform digital identity and connection security with activated protocols.</p>
         </div>
         <Button 
           className="bg-primary text-background hover:bg-primary/90 glow-primary font-bold"
@@ -134,9 +140,16 @@ export default function SocialConnector() {
                   <span className="text-xs text-muted-foreground font-medium">Account Handle</span>
                   <span className="text-sm font-bold">{platform.handle}</span>
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center border-t border-white/5 pt-2">
                   <span className="text-xs text-muted-foreground font-medium">Weekly Reach</span>
                   <span className="text-sm font-bold text-primary">{platform.reach}</span>
+                </div>
+                <div className="flex justify-between items-center border-t border-white/5 pt-2">
+                  <div className="flex items-center gap-1.5">
+                    <Lock className="h-3 w-3 text-muted-foreground" />
+                    <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">Protocol</span>
+                  </div>
+                  <span className="text-[10px] font-mono font-bold text-accent">{platform.protocol}</span>
                 </div>
               </div>
 
@@ -152,7 +165,7 @@ export default function SocialConnector() {
                     setPlatforms(prev => prev.map(p => p.id === platform.id ? { ...p, status: newStatus as any } : p))
                     toast({
                       title: v ? "Node Activated" : "Node Deactivated",
-                      description: `${platform.name} sync status has been updated.`
+                      description: `${platform.name} sync status and protocols have been updated.`
                     })
                   }}
                 />
@@ -163,7 +176,7 @@ export default function SocialConnector() {
                 variant={platform.status === "connected" ? "outline" : "secondary"} 
                 className="w-full border-white/10 group-hover:bg-primary/10 group-hover:text-primary transition-all duration-300"
               >
-                {platform.status === "connected" ? "Manage Settings" : "Connect Account"}
+                {platform.status === "connected" ? "Protocol Settings" : "Connect Account"}
                 <ExternalLink className="h-3 w-3 ml-2" />
               </Button>
             </div>
@@ -197,8 +210,8 @@ export default function SocialConnector() {
             </h3>
             <p className="text-muted-foreground max-w-2xl">
               {allConnected 
-                ? "All social nodes are operating at 100% efficiency. Your divine reach is synchronized across all global regions." 
-                : "Your social nodes are operating at 94% efficiency. One or more accounts require sync finalization."}
+                ? "All social nodes are operating at 100% efficiency. Your divine reach and security protocols are synchronized across all global regions." 
+                : "Your social nodes are operating at 94% efficiency. One or more accounts require sync finalization and protocol verification."}
             </p>
           </div>
           <Button 
@@ -207,7 +220,7 @@ export default function SocialConnector() {
             disabled={completing || allConnected}
           >
             {completing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
-            {allConnected ? "All Systems Nominal" : "Complete Synchronization"}
+            {allConnected ? "All Protocols Verified" : "Activate All Protocols"}
           </Button>
         </CardContent>
       </Card>
