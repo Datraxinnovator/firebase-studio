@@ -19,9 +19,10 @@ import {
   AreaChart,
   Area
 } from "recharts"
-import { Globe, Shield, Zap, TrendingUp, Users, Clock, RefreshCw } from "lucide-react"
+import { Globe, Shield, Zap, TrendingUp, Users, Clock, RefreshCw, Activity } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useToast } from "@/hooks/use-toast"
 
 const countryData = [
   { name: "USA", value: 45 },
@@ -43,12 +44,19 @@ const generateActivityData = () => [
 ]
 
 export default function AnalyticsDeepDive() {
+  const { toast } = useToast()
   const [activityData, setActivityData] = useState<any[]>([])
   const [isRefreshing, setIsRefreshing] = useState(false)
 
   useEffect(() => {
-    // Generate initial data on mount to avoid hydration mismatch
     setActivityData(generateActivityData())
+    
+    // Auto-refresh data every 30 seconds
+    const interval = setInterval(() => {
+      setActivityData(generateActivityData())
+    }, 30000)
+    
+    return () => clearInterval(interval)
   }, [])
 
   const handleRefresh = () => {
@@ -56,7 +64,11 @@ export default function AnalyticsDeepDive() {
     setTimeout(() => {
       setActivityData(generateActivityData())
       setIsRefreshing(false)
-    }, 800)
+      toast({
+        title: "Heuristics Re-Synchronized",
+        description: "Latest engine data has been pulled from all global edge nodes.",
+      })
+    }, 1200)
   }
 
   return (
@@ -69,16 +81,17 @@ export default function AnalyticsDeepDive() {
         <div className="flex gap-2">
           <Button 
             variant="outline" 
-            size="sm" 
-            className="border-white/10 bg-white/5"
+            size="lg" 
+            className="border-white/10 bg-white/5 h-12 font-bold"
             onClick={handleRefresh}
+            disabled={isRefreshing}
           >
             <RefreshCw className={cn("h-4 w-4 mr-2", isRefreshing && "animate-spin")} />
-            Sync Data
+            {isRefreshing ? "Syncing..." : "Sync Engine Data"}
           </Button>
-          <div className="px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 text-xs font-bold text-primary flex items-center gap-2">
+          <div className="px-6 py-2 rounded-xl bg-primary/10 border border-primary/20 text-xs font-bold text-primary flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-            LIVE DATA STREAM
+            LIVE HEURISTIC STREAM
           </div>
         </div>
       </div>
@@ -87,13 +100,13 @@ export default function AnalyticsDeepDive() {
         <Card className="lg:col-span-2 glass-panel border-white/5">
           <CardHeader>
             <CardTitle className="font-headline font-bold flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-primary" />
-              Hourly Active Users
+              <Activity className="h-5 w-5 text-primary" />
+              Hourly Node Velocity
             </CardTitle>
-            <CardDescription>Global system load over a 24-hour cycle</CardDescription>
+            <CardDescription>Global engine load over a 24-hour cycle</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="h-[350px] w-full">
+            <div className="h-[350px] w-full mt-4">
               {activityData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={activityData}>
@@ -107,7 +120,7 @@ export default function AnalyticsDeepDive() {
                     <XAxis dataKey="time" stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
                     <YAxis stroke="#ffffff40" fontSize={12} tickLine={false} axisLine={false} />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#191B1C', borderColor: '#ffffff10', borderRadius: '8px' }}
+                      contentStyle={{ backgroundColor: '#191B1C', borderColor: '#ffffff10', borderRadius: '12px', padding: '12px' }}
                     />
                     <Area 
                       type="monotone" 
@@ -120,8 +133,8 @@ export default function AnalyticsDeepDive() {
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full w-full flex items-center justify-center text-muted-foreground">
-                  Loading activity data...
+                <div className="h-full w-full flex items-center justify-center text-muted-foreground italic">
+                  Establishing secure handshake...
                 </div>
               )}
             </div>
@@ -134,7 +147,7 @@ export default function AnalyticsDeepDive() {
               <Globe className="h-5 w-5 text-accent" />
               Geo-Distribution
             </CardTitle>
-            <CardDescription>Audience density by region</CardDescription>
+            <CardDescription>Audience density by global region</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-[300px] w-full">
@@ -144,9 +157,9 @@ export default function AnalyticsDeepDive() {
                     data={countryData}
                     cx="50%"
                     cy="50%"
-                    innerRadius={60}
+                    innerRadius={70}
                     outerRadius={100}
-                    paddingAngle={5}
+                    paddingAngle={8}
                     dataKey="value"
                   >
                     {countryData.map((entry, index) => (
@@ -157,14 +170,14 @@ export default function AnalyticsDeepDive() {
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <div className="space-y-3 mt-4">
+            <div className="space-y-4 mt-6">
               {countryData.map((country, i) => (
-                <div key={country.name} className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
+                <div key={country.name} className="flex items-center justify-between text-xs p-2 rounded-lg bg-white/5 border border-white/5">
+                  <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
-                    <span className="font-medium">{country.name}</span>
+                    <span className="font-bold">{country.name}</span>
                   </div>
-                  <span className="text-muted-foreground">{country.value}%</span>
+                  <span className="text-muted-foreground font-mono">{country.value}%</span>
                 </div>
               ))}
             </div>
@@ -174,19 +187,19 @@ export default function AnalyticsDeepDive() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { label: "Auth Requests", value: "842K", icon: Shield, trend: "up" },
-          { label: "Node Health", value: "99.9%", icon: Zap, trend: "stable" },
-          { label: "New Connects", value: "1,204", icon: Users, trend: "up" },
-          { label: "Avg Response", value: "24ms", icon: Clock, trend: "down" },
+          { label: "Auth Requests", value: "842K", icon: Shield, trend: "up", color: "text-primary" },
+          { label: "Node Health", value: "99.9%", icon: Activity, trend: "stable", color: "text-accent" },
+          { label: "New Connects", value: "1,204", icon: Users, trend: "up", color: "text-primary" },
+          { label: "Avg Response", value: "18ms", icon: Clock, trend: "down", color: "text-accent" },
         ].map((stat, i) => (
-          <Card key={i} className="glass-panel border-white/5 transition-transform hover:scale-[1.02]">
+          <Card key={i} className="glass-panel border-white/5 transition-all hover:translate-y-[-5px] hover:border-primary/20 cursor-pointer">
             <CardContent className="pt-6">
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-white/5">
-                  <stat.icon className="h-6 w-6 text-primary" />
+                  <stat.icon className={cn("h-6 w-6", stat.color)} />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">{stat.label}</p>
+                  <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">{stat.label}</p>
                   <p className="text-2xl font-bold">{stat.value}</p>
                 </div>
               </div>
