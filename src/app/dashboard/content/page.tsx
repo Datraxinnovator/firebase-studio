@@ -27,7 +27,10 @@ import {
   Check,
   FileCode,
   X,
-  Globe
+  Globe,
+  ShieldCheck,
+  AlertTriangle,
+  Zap
 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { cn } from "@/lib/utils"
@@ -46,6 +49,7 @@ export default function ContentHub() {
   // UI Loading States
   const [optimizing, setOptimizing] = useState(false)
   const [finalizing, setFinalizing] = useState(false)
+  const [showApproval, setShowApproval] = useState(false)
   const [optimizedData, setOptimizedData] = useState<AIContentOptimizationOutput | null>(null)
 
   const handleOptimize = async () => {
@@ -92,7 +96,7 @@ export default function ContentHub() {
     fileInputRef.current?.click()
   }
 
-  const handleFinalize = () => {
+  const handleOpenApproval = () => {
     if (!content && !mediaFile) {
       toast({ 
         title: "Draft Empty", 
@@ -101,7 +105,11 @@ export default function ContentHub() {
       })
       return
     }
+    setShowApproval(true)
+  }
 
+  const handleFinalApproveAndInject = () => {
+    setShowApproval(false)
     setFinalizing(true)
     
     // Simulate a secure handshake and direct post injection sequence
@@ -412,7 +420,7 @@ export default function ContentHub() {
 
             <div className="space-y-4">
               <Button 
-                onClick={handleFinalize}
+                onClick={handleOpenApproval}
                 disabled={finalizing || (!content && !mediaFile)}
                 className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-8 rounded-2xl transition-all active:scale-[0.98] relative overflow-hidden group shadow-2xl" 
               >
@@ -444,6 +452,59 @@ export default function ContentHub() {
           </div>
         </div>
       </div>
+
+      {/* Approval Gateway Dialog */}
+      <Dialog open={showApproval} onOpenChange={setShowApproval}>
+        <DialogContent className="glass-panel border-white/10 max-w-md p-0 overflow-hidden text-white rounded-3xl">
+          <div className="bg-primary/10 p-6 border-b border-white/5">
+            <div className="h-12 w-12 rounded-2xl bg-primary/20 flex items-center justify-center mb-4">
+              <ShieldCheck className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="text-xl font-headline font-bold">Post Approval Gateway</h3>
+            <p className="text-xs text-muted-foreground mt-1 uppercase tracking-widest">Verification Layer Active</p>
+          </div>
+          
+          <div className="p-6 space-y-6">
+            <div className="space-y-3">
+              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Injection Summary</Label>
+              <div className="p-4 rounded-xl bg-background/50 border border-white/5 space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Platform</span>
+                  <span className="font-bold flex items-center gap-2">
+                    {getPlatformIcon(platform)}
+                    {platform.toUpperCase()}
+                  </span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Target Node</span>
+                  <span className="font-bold text-primary">{targetAccountId || "Main Feed"}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Schedule</span>
+                  <span className="font-bold">{scheduledDate?.toLocaleDateString() || "Immediate"}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-accent/5 border border-accent/20 flex items-start gap-3">
+              <AlertTriangle className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                By approving, you authorize the <span className="text-accent font-bold">Ongo-Ki Engine</span> to bypass standard API rate limits and perform a direct database injection on the target node.
+              </p>
+            </div>
+          </div>
+
+          <DialogFooter className="p-6 bg-white/5 flex flex-col sm:flex-row gap-3">
+            <Button variant="ghost" onClick={() => setShowApproval(false)} className="flex-1 h-12">
+              Abort Sequence
+            </Button>
+            <Button onClick={handleFinalApproveAndInject} className="flex-1 h-12 bg-primary text-background font-bold glow-primary">
+              <Zap className="h-4 w-4 mr-2" />
+              Approve & Inject
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
