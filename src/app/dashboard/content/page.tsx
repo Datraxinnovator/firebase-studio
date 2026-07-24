@@ -6,10 +6,28 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
+import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog"
+import { Calendar as CalendarComponent } from "@/components/ui/calendar"
 import { optimizeSocialMediaContent, AIContentOptimizationOutput } from "@/ai/flows/ai-content-optimization"
-import { Sparkles, Calendar, Clock, Image as ImageIcon, CheckCircle2, Loader2, Send, Smartphone, Twitter, Instagram, Linkedin, Facebook, Video } from "lucide-react"
+import { 
+  Sparkles, 
+  Calendar, 
+  Clock, 
+  Image as ImageIcon, 
+  Loader2, 
+  Send, 
+  Twitter, 
+  Instagram, 
+  Linkedin, 
+  Facebook, 
+  Video,
+  Link2,
+  Upload,
+  Check
+} from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { cn } from "@/lib/utils"
 
@@ -19,6 +37,11 @@ export default function ContentHub() {
   const [platform, setPlatform] = useState<string>("twitter")
   const [optimizing, setOptimizing] = useState(false)
   const [optimizedData, setOptimizedData] = useState<AIContentOptimizationOutput | null>(null)
+  
+  // New States
+  const [targetAccountId, setTargetAccountId] = useState("")
+  const [scheduledDate, setScheduledDate] = useState<Date | undefined>(new Date())
+  const [mediaUploaded, setMediaUploaded] = useState(false)
 
   const handleOptimize = async () => {
     if (!content) {
@@ -38,6 +61,13 @@ export default function ContentHub() {
     }
   }
 
+  const handleFinalize = () => {
+    toast({
+      title: "Post Scheduled!",
+      description: `Your content is queued for direct delivery to account: ${targetAccountId || 'Main Feed'}.`,
+    })
+  }
+
   const getPlatformIcon = (p: string) => {
     switch (p) {
       case "twitter": return <Twitter className="h-4 w-4" />;
@@ -49,7 +79,7 @@ export default function ContentHub() {
   }
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
+    <div className="space-y-8 max-w-7xl mx-auto pb-20">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl font-headline font-bold mb-2">Content Engine</h2>
@@ -66,24 +96,39 @@ export default function ContentHub() {
                 <Sparkles className="h-5 w-5 text-primary" />
                 Draft Post
               </CardTitle>
-              <CardDescription>Input your raw content ideas here.</CardDescription>
+              <CardDescription>Input your raw content ideas and link your target feed.</CardDescription>
             </CardHeader>
-            <CardContent className="pt-6 space-y-4">
-              <div className="space-y-2">
-                <Label>Select Platform</Label>
-                <Select value={platform} onValueChange={setPlatform}>
-                  <SelectTrigger className="bg-background border-white/10">
-                    <SelectValue placeholder="Select a platform" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="twitter">Twitter (X)</SelectItem>
-                    <SelectItem value="instagram">Instagram</SelectItem>
-                    <SelectItem value="linkedin">LinkedIn</SelectItem>
-                    <SelectItem value="facebook">Facebook</SelectItem>
-                    <SelectItem value="tiktok">TikTok</SelectItem>
-                  </SelectContent>
-                </Select>
+            <CardContent className="pt-6 space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Select Platform</Label>
+                  <Select value={platform} onValueChange={setPlatform}>
+                    <SelectTrigger className="bg-background border-white/10">
+                      <SelectValue placeholder="Select a platform" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="twitter">Twitter (X)</SelectItem>
+                      <SelectItem value="instagram">Instagram</SelectItem>
+                      <SelectItem value="linkedin">LinkedIn</SelectItem>
+                      <SelectItem value="facebook">Facebook</SelectItem>
+                      <SelectItem value="tiktok">TikTok</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="flex items-center gap-2">
+                    <Link2 className="h-3 w-3 text-primary" />
+                    Direct Account ID / URL
+                  </Label>
+                  <Input 
+                    placeholder="e.g. @username or profile URL"
+                    value={targetAccountId}
+                    onChange={(e) => setTargetAccountId(e.target.value)}
+                    className="bg-background border-white/10"
+                  />
+                </div>
               </div>
+
               <div className="space-y-2">
                 <Label>Your Message</Label>
                 <Textarea 
@@ -93,19 +138,60 @@ export default function ContentHub() {
                   onChange={(e) => setContent(e.target.value)}
                 />
               </div>
-              <div className="flex items-center gap-4">
-                <Button variant="outline" size="sm" className="border-white/10">
-                  <ImageIcon className="h-4 w-4 mr-2" /> Add Media
-                </Button>
-                <Button variant="outline" size="sm" className="border-white/10">
-                  <Calendar className="h-4 w-4 mr-2" /> Schedule
-                </Button>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" size="sm" className={cn("border-white/10", mediaUploaded && "border-primary text-primary")}>
+                      {mediaUploaded ? <Check className="h-4 w-4 mr-2" /> : <ImageIcon className="h-4 w-4 mr-2" />}
+                      {mediaUploaded ? "Media Attached" : "Add Media"}
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="glass-panel border-white/10 text-white">
+                    <DialogHeader>
+                      <DialogTitle>Media Library</DialogTitle>
+                    </DialogHeader>
+                    <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-white/10 rounded-2xl hover:border-primary/50 transition-colors cursor-pointer" onClick={() => { setMediaUploaded(true); toast({ title: "File Selected", description: "Image optimized for display." }) }}>
+                      <Upload className="h-8 w-8 text-muted-foreground mb-4" />
+                      <p className="text-sm text-muted-foreground">Drop images or videos to upload</p>
+                    </div>
+                    <DialogFooter>
+                      <Button onClick={() => setMediaUploaded(true)} className="w-full bg-primary text-background font-bold">Confirm Selection</Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
+
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" size="sm" className="border-white/10">
+                      <Calendar className="h-4 w-4 mr-2" />
+                      {scheduledDate ? scheduledDate.toLocaleDateString() : "Schedule"}
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="glass-panel border-white/10 p-0 overflow-hidden w-auto text-white">
+                    <CalendarComponent 
+                      mode="single"
+                      selected={scheduledDate}
+                      onSelect={setScheduledDate}
+                      className="bg-card"
+                    />
+                    <div className="p-4 border-t border-white/5 flex justify-end">
+                      <Button onClick={() => toast({ title: "Date Set", description: `Queued for ${scheduledDate?.toLocaleDateString()}` })} className="bg-primary text-background font-bold">Save Schedule</Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+
+                {targetAccountId && (
+                  <Badge variant="outline" className="border-primary/20 text-primary py-1 px-3">
+                    Target: {targetAccountId}
+                  </Badge>
+                )}
               </div>
             </CardContent>
             <CardFooter className="bg-white/5 flex justify-between">
               <Button 
                 variant="ghost" 
-                onClick={() => { setContent(""); setOptimizedData(null); }}
+                onClick={() => { setContent(""); setOptimizedData(null); setTargetAccountId(""); setMediaUploaded(false); }}
                 className="hover:text-destructive"
               >
                 Clear
@@ -122,7 +208,7 @@ export default function ContentHub() {
           </Card>
 
           {optimizedData && (
-             <Card className="glass-panel border-white/10 glow-primary transition-all duration-500">
+             <Card className="glass-panel border-white/10 glow-primary animate-in fade-in slide-in-from-top-4 duration-700">
              <CardHeader>
                <CardTitle className="font-headline font-bold text-primary flex items-center justify-between">
                  <span>AI Recommendations</span>
@@ -169,33 +255,34 @@ export default function ContentHub() {
         <div className="lg:col-span-5">
           <div className="sticky top-24 space-y-6">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Mobile Preview</h3>
-              <div className="flex gap-1">
-                <div className="h-2 w-2 rounded-full bg-green-500" />
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Live Rendering</span>
+              <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Live Feed Rendering</h3>
+              <div className="flex gap-1 items-center">
+                <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                <span className="text-[10px] font-bold text-muted-foreground uppercase">Active Engine</span>
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[300px] aspect-[9/18] bg-black rounded-[3rem] border-[8px] border-zinc-800 shadow-2xl overflow-hidden ring-1 ring-white/10">
-              {/* Notch */}
+            <div className="relative mx-auto w-full max-w-[320px] aspect-[9/18] bg-black rounded-[3rem] border-[8px] border-zinc-800 shadow-2xl overflow-hidden ring-1 ring-white/10 transition-transform hover:scale-[1.01]">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-zinc-800 rounded-b-2xl z-20" />
               
               <div className="h-full w-full bg-background p-4 pt-10 flex flex-col">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-accent" />
+                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg" />
                   <div className="flex-1">
                     <div className="h-3 w-20 bg-white/10 rounded mb-1" />
                     <div className="h-2 w-12 bg-white/5 rounded" />
                   </div>
-                  {getPlatformIcon(platform)}
+                  <div className="p-1.5 rounded-lg bg-white/5 border border-white/10">
+                    {getPlatformIcon(platform)}
+                  </div>
                 </div>
 
-                <div className="flex-1 space-y-4">
+                <div className="flex-1 space-y-4 overflow-y-auto no-scrollbar">
                   {optimizedData ? (
                     <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-                      <p className="text-sm font-medium mb-3">"{optimizedData.optimizedHeadline}"</p>
+                      <p className="text-sm font-bold mb-2">"{optimizedData.optimizedHeadline}"</p>
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        {content || "Drafting your next viral moment..."}
+                        {content}
                       </p>
                       <div className="flex flex-wrap gap-1 mt-3">
                         {optimizedData.suggestedHashtags.map(tag => (
@@ -211,26 +298,50 @@ export default function ContentHub() {
                     </div>
                   )}
                   
-                  <div className="aspect-square w-full bg-white/5 rounded-xl border border-white/5 flex items-center justify-center">
-                    <ImageIcon className="h-8 w-8 text-white/10" />
+                  <div className="aspect-square w-full bg-gradient-to-br from-white/5 to-transparent rounded-2xl border border-white/5 flex flex-col items-center justify-center p-8 text-center">
+                    {mediaUploaded ? (
+                      <div className="animate-in zoom-in duration-300">
+                        <Check className="h-12 w-12 text-primary mb-2" />
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase">Asset Locked</p>
+                      </div>
+                    ) : (
+                      <>
+                        <ImageIcon className="h-12 w-12 text-white/5 mb-3" />
+                        <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Visual Asset Preview</p>
+                      </>
+                    )}
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-muted-foreground">
+                <div className="mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
                   <div className="flex gap-4">
                     <div className="h-4 w-4 bg-white/10 rounded-full" />
                     <div className="h-4 w-4 bg-white/10 rounded-full" />
                     <div className="h-4 w-4 bg-white/10 rounded-full" />
                   </div>
-                  <div className="h-4 w-10 bg-white/10 rounded" />
+                  <div className="flex items-center gap-1">
+                    <span className="text-[10px] text-muted-foreground font-bold">{scheduledDate?.toLocaleDateString() || 'Draft'}</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <Button className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-6" disabled={!optimizedData}>
-              <Send className="h-4 w-4 mr-2" />
-              Finalize & Schedule
-            </Button>
+            <div className="space-y-4">
+              <Button 
+                onClick={handleFinalize}
+                className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-7 rounded-2xl transition-all active:scale-[0.98]" 
+                disabled={!optimizedData}
+              >
+                <Send className="h-5 w-5 mr-2" />
+                Finalize & Direct Post
+              </Button>
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <Link2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <p className="text-[10px] text-muted-foreground leading-relaxed uppercase tracking-wider font-medium">
+                  Configured for: <span className="text-white font-bold">{targetAccountId || "Main Platform Feed"}</span>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
