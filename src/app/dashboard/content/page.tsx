@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useRef } from "react"
@@ -24,9 +25,9 @@ import {
   Facebook, 
   Video,
   Link2,
-  Upload,
   Check,
-  FileCode
+  FileCode,
+  X
 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { cn } from "@/lib/utils"
@@ -37,6 +38,7 @@ export default function ContentHub() {
   const [content, setContent] = useState("")
   const [platform, setPlatform] = useState<string>("twitter")
   const [optimizing, setOptimizing] = useState(false)
+  const [finalizing, setFinalizing] = useState(false)
   const [optimizedData, setOptimizedData] = useState<AIContentOptimizationOutput | null>(null)
   
   // States
@@ -78,10 +80,26 @@ export default function ContentHub() {
   }
 
   const handleFinalize = () => {
-    toast({
-      title: "Post Scheduled!",
-      description: `Your content is queued for direct delivery to account: ${targetAccountId || 'Main Feed'}.`,
-    })
+    if (!content && !mediaFile) {
+      toast({ title: "Draft Empty", description: "Please add some content or media before posting.", variant: "destructive" })
+      return
+    }
+
+    setFinalizing(true)
+    // Simulate engine injection sequence
+    setTimeout(() => {
+      setFinalizing(false)
+      toast({
+        title: "Handshake Successful",
+        description: `Your content has been directly injected into the ${platform} node for ${targetAccountId || 'Main Feed'}.`,
+      })
+      // Clear the hub for next project
+      setContent("")
+      setOptimizedData(null)
+      setTargetAccountId("")
+      setMediaFile(null)
+      setScheduledDate(new Date())
+    }, 2500)
   }
 
   const getPlatformIcon = (p: string) => {
@@ -134,10 +152,10 @@ export default function ContentHub() {
                 <div className="space-y-2">
                   <Label className="flex items-center gap-2">
                     <Link2 className="h-3 w-3 text-primary" />
-                    Direct Account Handle / URL
+                    Direct Account ID / Handle
                   </Label>
                   <Input 
-                    placeholder="e.g. @username or profile URL"
+                    placeholder="e.g. @username or project-id"
                     value={targetAccountId}
                     onChange={(e) => setTargetAccountId(e.target.value)}
                     className="bg-background border-white/10"
@@ -171,8 +189,14 @@ export default function ContentHub() {
                   className={cn("border-white/10 transition-all", mediaFile && "border-primary text-primary bg-primary/5")}
                 >
                   {mediaFile ? <Check className="h-4 w-4 mr-2" /> : <ImageIcon className="h-4 w-4 mr-2" />}
-                  {mediaFile ? "Asset Attached" : "Add Media"}
+                  {mediaFile ? "Asset Locked" : "Add Media"}
                 </Button>
+
+                {mediaFile && (
+                  <Button variant="ghost" size="sm" onClick={() => setMediaFile(null)} className="h-8 w-8 p-0 text-muted-foreground hover:text-destructive">
+                    <X className="h-4 w-4" />
+                  </Button>
+                )}
 
                 <Dialog>
                   <DialogTrigger asChild>
@@ -205,17 +229,17 @@ export default function ContentHub() {
               <Button 
                 variant="ghost" 
                 onClick={() => { setContent(""); setOptimizedData(null); setTargetAccountId(""); setMediaFile(null); }}
-                className="hover:text-destructive"
+                className="hover:text-destructive text-muted-foreground"
               >
-                Clear
+                Clear Hub
               </Button>
               <Button 
                 onClick={handleOptimize} 
-                disabled={optimizing}
+                disabled={optimizing || finalizing}
                 className="bg-primary text-background hover:bg-primary/90 glow-primary font-bold"
               >
                 {optimizing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Sparkles className="h-4 w-4 mr-2" />}
-                {optimizing ? "Optimizing..." : "Optimize with AI"}
+                {optimizing ? "Refining..." : "AI Optimize"}
               </Button>
             </CardFooter>
           </Card>
@@ -224,10 +248,10 @@ export default function ContentHub() {
              <Card className="glass-panel border-white/10 glow-primary animate-in fade-in slide-in-from-top-4 duration-700">
              <CardHeader>
                <CardTitle className="font-headline font-bold text-primary flex items-center justify-between">
-                 <span>AI Recommendations</span>
-                 <Badge className="bg-primary/20 text-primary border-primary/20">Optimized</Badge>
+                 <span>Engine Recommendation</span>
+                 <Badge className="bg-primary/20 text-primary border-primary/20">Active</Badge>
                </CardTitle>
-               <CardDescription>Engineered for maximum reach on {platform}.</CardDescription>
+               <CardDescription>Optimized for maximum interaction on {platform.toUpperCase()}.</CardDescription>
              </CardHeader>
              <CardContent className="space-y-8">
                <div className="space-y-3">
@@ -238,7 +262,7 @@ export default function ContentHub() {
                </div>
 
                <div className="space-y-3">
-                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Trending Hashtags</Label>
+                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">High-Reach Hashtags</Label>
                  <div className="flex flex-wrap gap-2">
                    {optimizedData.suggestedHashtags.map((tag) => (
                      <Badge key={tag} className="bg-accent/10 text-accent border-accent/20 hover:bg-accent hover:text-white transition-colors cursor-pointer">
@@ -249,7 +273,7 @@ export default function ContentHub() {
                </div>
 
                <div className="space-y-3">
-                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Ideal Posting Times</Label>
+                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Sync Schedule Heuristics</Label>
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                    {optimizedData.idealPostingTimes.map((time) => (
                      <div key={time} className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
@@ -268,10 +292,10 @@ export default function ContentHub() {
         <div className="lg:col-span-5">
           <div className="sticky top-24 space-y-6">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Live Feed Rendering</h3>
+              <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Live Feed Handshake</h3>
               <div className="flex gap-1 items-center">
                 <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Active Engine</span>
+                <span className="text-[10px] font-bold text-muted-foreground uppercase">Direct Link Active</span>
               </div>
             </div>
 
@@ -292,7 +316,7 @@ export default function ContentHub() {
 
                 <div className="flex-1 space-y-4 overflow-y-auto no-scrollbar">
                   <div className="p-1 px-2 rounded-md bg-primary/10 border border-primary/20 mb-2">
-                     <p className="text-[9px] font-bold text-primary uppercase tracking-tighter">Posting to: {targetAccountId || 'Main Feed'}</p>
+                     <p className="text-[9px] font-bold text-primary uppercase tracking-tighter">Injection Target: {targetAccountId || 'Global Nexus'}</p>
                   </div>
 
                   {optimizedData ? (
@@ -308,10 +332,15 @@ export default function ContentHub() {
                       </div>
                     </div>
                   ) : (
-                    <div className="space-y-3 opacity-20">
-                      <div className="h-4 w-full bg-white/10 rounded" />
-                      <div className="h-4 w-3/4 bg-white/10 rounded" />
-                      <div className="h-4 w-full bg-white/10 rounded" />
+                    <div className="space-y-3">
+                      {content ? (
+                         <p className="text-xs text-muted-foreground leading-relaxed italic opacity-80">{content}</p>
+                      ) : (
+                        <div className="space-y-3 opacity-20">
+                          <div className="h-4 w-full bg-white/10 rounded" />
+                          <div className="h-4 w-3/4 bg-white/10 rounded" />
+                        </div>
+                      )}
                     </div>
                   )}
                   
@@ -319,7 +348,7 @@ export default function ContentHub() {
                     {mediaFile ? (
                       <div className="animate-in zoom-in duration-500 flex flex-col items-center">
                         <FileCode className="h-12 w-12 text-primary mb-3" />
-                        <p className="text-[10px] font-bold text-white uppercase">{mediaFile.name}</p>
+                        <p className="text-[10px] font-bold text-white uppercase truncate max-w-[200px]">{mediaFile.name}</p>
                         <p className="text-[8px] text-muted-foreground uppercase mt-1">Ready for direct upload</p>
                       </div>
                     ) : (
@@ -347,19 +376,28 @@ export default function ContentHub() {
             <div className="space-y-4">
               <Button 
                 onClick={handleFinalize}
-                className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-7 rounded-2xl transition-all active:scale-[0.98]" 
-                disabled={!optimizedData && !content}
+                disabled={finalizing || (!content && !mediaFile)}
+                className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-7 rounded-2xl transition-all active:scale-[0.98] relative overflow-hidden group" 
               >
-                <Send className="h-5 w-5 mr-2" />
-                Finalize & Direct Post
+                {finalizing ? (
+                  <div className="flex items-center gap-2">
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    Injecting Node...
+                  </div>
+                ) : (
+                  <>
+                    <Send className="h-5 w-5 mr-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    Finalize & Direct Post
+                  </>
+                )}
               </Button>
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3">
                 <Link2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div className="flex flex-col">
                   <p className="text-[10px] text-muted-foreground leading-relaxed uppercase tracking-wider font-medium">
-                    Engine Target: <span className="text-white font-bold">{targetAccountId || "Global Nexus Feed"}</span>
+                    Engine Link: <span className="text-white font-bold">{targetAccountId || "Global Main Feed"}</span>
                   </p>
-                  <p className="text-[9px] text-primary/60 font-mono mt-1">Protocol: {platform.toUpperCase()} / Direct Injection</p>
+                  <p className="text-[9px] text-primary/60 font-mono mt-1">Status: Handshake Verified / {platform.toUpperCase()}</p>
                 </div>
               </div>
             </div>
