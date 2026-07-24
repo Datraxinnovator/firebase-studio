@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useRef } from "react"
@@ -27,7 +26,8 @@ import {
   Link2,
   Check,
   FileCode,
-  X
+  X,
+  Globe
 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { cn } from "@/lib/utils"
@@ -35,20 +35,26 @@ import { cn } from "@/lib/utils"
 export default function ContentHub() {
   const { toast } = useToast()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  
+  // Content States
   const [content, setContent] = useState("")
   const [platform, setPlatform] = useState<string>("twitter")
-  const [optimizing, setOptimizing] = useState(false)
-  const [finalizing, setFinalizing] = useState(false)
-  const [optimizedData, setOptimizedData] = useState<AIContentOptimizationOutput | null>(null)
-  
-  // States
   const [targetAccountId, setTargetAccountId] = useState("")
   const [scheduledDate, setScheduledDate] = useState<Date | undefined>(new Date())
   const [mediaFile, setMediaFile] = useState<File | null>(null)
+  
+  // UI Loading States
+  const [optimizing, setOptimizing] = useState(false)
+  const [finalizing, setFinalizing] = useState(false)
+  const [optimizedData, setOptimizedData] = useState<AIContentOptimizationOutput | null>(null)
 
   const handleOptimize = async () => {
     if (!content) {
-      toast({ title: "Content required", description: "Please enter some content to optimize.", variant: "destructive" })
+      toast({ 
+        title: "Content required", 
+        description: "Please enter some content to optimize.", 
+        variant: "destructive" 
+      })
       return
     }
 
@@ -56,9 +62,16 @@ export default function ContentHub() {
     try {
       const result = await optimizeSocialMediaContent({ content, platform: platform as any })
       setOptimizedData(result)
-      toast({ title: "Optimization complete!", description: "AI has suggested improvements for your post." })
+      toast({ 
+        title: "Optimization Complete", 
+        description: "AI has refined your content for maximum engagement." 
+      })
     } catch (error) {
-      toast({ title: "Optimization failed", description: "Something went wrong while connecting to the engine.", variant: "destructive" })
+      toast({ 
+        title: "Optimization Failed", 
+        description: "Could not connect to the AI engine. Please try again.", 
+        variant: "destructive" 
+      })
     } finally {
       setOptimizing(false)
     }
@@ -69,8 +82,8 @@ export default function ContentHub() {
       const file = e.target.files[0]
       setMediaFile(file)
       toast({
-        title: "Asset Selected",
-        description: `${file.name} has been queued and optimized for deployment.`,
+        title: "Asset Locked",
+        description: `${file.name} is ready for deployment.`,
       })
     }
   }
@@ -81,19 +94,25 @@ export default function ContentHub() {
 
   const handleFinalize = () => {
     if (!content && !mediaFile) {
-      toast({ title: "Draft Empty", description: "Please add some content or media before posting.", variant: "destructive" })
+      toast({ 
+        title: "Draft Empty", 
+        description: "Please add content or an asset before finalizing.", 
+        variant: "destructive" 
+      })
       return
     }
 
     setFinalizing(true)
-    // Simulate engine injection sequence
+    
+    // Simulate a secure handshake and direct post injection sequence
     setTimeout(() => {
       setFinalizing(false)
       toast({
-        title: "Handshake Successful",
-        description: `Your content has been directly injected into the ${platform} node for ${targetAccountId || 'Main Feed'}.`,
+        title: "Deployment Successful",
+        description: `Content injected into ${platform} node for ${targetAccountId || 'Main Feed'}.`,
       })
-      // Clear the hub for next project
+      
+      // Reset the engine state after success
       setContent("")
       setOptimizedData(null)
       setTargetAccountId("")
@@ -117,7 +136,7 @@ export default function ContentHub() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl font-headline font-bold mb-2">Content Engine</h2>
-          <p className="text-muted-foreground">Draft, optimize, and schedule your social media presence with AI.</p>
+          <p className="text-muted-foreground">Draft, optimize, and inject your social presence directly into the global node network.</p>
         </div>
       </div>
 
@@ -125,19 +144,19 @@ export default function ContentHub() {
         {/* Editor Side */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="glass-panel border-white/5 overflow-hidden">
-            <CardHeader className="bg-white/5">
+            <CardHeader className="bg-white/5 border-b border-white/5">
               <CardTitle className="font-headline font-bold flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-primary" />
-                Draft Post
+                Studio Workspace
               </CardTitle>
-              <CardDescription>Input your raw content ideas and link your target feed.</CardDescription>
+              <CardDescription>Configure your target node and payload parameters.</CardDescription>
             </CardHeader>
             <CardContent className="pt-6 space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Select Platform</Label>
+                  <Label className="text-xs font-bold uppercase text-muted-foreground">Select Platform</Label>
                   <Select value={platform} onValueChange={setPlatform}>
-                    <SelectTrigger className="bg-background border-white/10">
+                    <SelectTrigger className="bg-background border-white/10 h-11">
                       <SelectValue placeholder="Select a platform" />
                     </SelectTrigger>
                     <SelectContent>
@@ -150,24 +169,24 @@ export default function ContentHub() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label className="flex items-center gap-2">
+                  <Label className="text-xs font-bold uppercase text-muted-foreground flex items-center gap-2">
                     <Link2 className="h-3 w-3 text-primary" />
                     Direct Account ID / Handle
                   </Label>
                   <Input 
-                    placeholder="e.g. @username or project-id"
+                    placeholder="e.g. @username or page-url"
                     value={targetAccountId}
                     onChange={(e) => setTargetAccountId(e.target.value)}
-                    className="bg-background border-white/10"
+                    className="bg-background border-white/10 h-11"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label>Your Message</Label>
+                <Label className="text-xs font-bold uppercase text-muted-foreground">Draft Content</Label>
                 <Textarea 
-                  placeholder="What's on your mind? The AI engine will refine this." 
-                  className="min-h-[200px] bg-background border-white/10 resize-none focus-visible:ring-primary"
+                  placeholder="Draft your raw message here. The AI engine will optimize for reach..." 
+                  className="min-h-[200px] bg-background border-white/10 resize-none focus-visible:ring-primary text-base leading-relaxed"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                 />
@@ -184,25 +203,33 @@ export default function ContentHub() {
                 
                 <Button 
                   variant="outline" 
-                  size="sm" 
+                  size="lg"
                   onClick={triggerFileSelect}
-                  className={cn("border-white/10 transition-all", mediaFile && "border-primary text-primary bg-primary/5")}
+                  className={cn(
+                    "border-white/10 h-12 transition-all font-bold", 
+                    mediaFile && "border-primary text-primary bg-primary/5"
+                  )}
                 >
                   {mediaFile ? <Check className="h-4 w-4 mr-2" /> : <ImageIcon className="h-4 w-4 mr-2" />}
-                  {mediaFile ? "Asset Locked" : "Add Media"}
+                  {mediaFile ? "Asset Locked" : "Add Media Asset"}
                 </Button>
 
                 {mediaFile && (
-                  <Button variant="ghost" size="sm" onClick={() => setMediaFile(null)} className="h-8 w-8 p-0 text-muted-foreground hover:text-destructive">
-                    <X className="h-4 w-4" />
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    onClick={() => setMediaFile(null)} 
+                    className="h-12 w-12 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                  >
+                    <X className="h-5 w-5" />
                   </Button>
                 )}
 
                 <Dialog>
                   <DialogTrigger asChild>
-                    <Button variant="outline" size="sm" className="border-white/10">
+                    <Button variant="outline" size="lg" className="border-white/10 h-12 font-bold">
                       <Calendar className="h-4 w-4 mr-2" />
-                      {scheduledDate ? scheduledDate.toLocaleDateString() : "Schedule"}
+                      {scheduledDate ? scheduledDate.toLocaleDateString() : "Schedule Injection"}
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="glass-panel border-white/10 p-0 overflow-hidden w-auto text-white">
@@ -213,33 +240,38 @@ export default function ContentHub() {
                       className="bg-card"
                     />
                     <div className="p-4 border-t border-white/5 flex justify-end">
-                      <Button onClick={() => toast({ title: "Date Set", description: `Queued for ${scheduledDate?.toLocaleDateString()}` })} className="bg-primary text-background font-bold">Save Schedule</Button>
+                      <Button onClick={() => toast({ title: "Schedule Set", description: `Queued for deployment on ${scheduledDate?.toLocaleDateString()}` })} className="bg-primary text-background font-bold">Lock Date</Button>
                     </div>
                   </DialogContent>
                 </Dialog>
 
                 {targetAccountId && (
-                  <Badge variant="outline" className="border-primary/20 text-primary py-1 px-3 animate-in fade-in zoom-in">
+                  <Badge className="bg-primary/10 text-primary border-primary/20 py-2 px-4 rounded-xl animate-in fade-in zoom-in">
                     Target: {targetAccountId}
                   </Badge>
                 )}
               </div>
             </CardContent>
-            <CardFooter className="bg-white/5 flex justify-between">
+            <CardFooter className="bg-white/5 border-t border-white/5 p-6 flex justify-between">
               <Button 
                 variant="ghost" 
-                onClick={() => { setContent(""); setOptimizedData(null); setTargetAccountId(""); setMediaFile(null); }}
-                className="hover:text-destructive text-muted-foreground"
+                onClick={() => { 
+                  setContent(""); 
+                  setOptimizedData(null); 
+                  setTargetAccountId(""); 
+                  setMediaFile(null); 
+                }}
+                className="hover:text-destructive text-muted-foreground h-12 px-6"
               >
-                Clear Hub
+                Reset Workshop
               </Button>
               <Button 
                 onClick={handleOptimize} 
-                disabled={optimizing || finalizing}
-                className="bg-primary text-background hover:bg-primary/90 glow-primary font-bold"
+                disabled={optimizing || finalizing || !content}
+                className="bg-primary text-background hover:bg-primary/90 glow-primary font-bold h-12 px-8"
               >
                 {optimizing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Sparkles className="h-4 w-4 mr-2" />}
-                {optimizing ? "Refining..." : "AI Optimize"}
+                {optimizing ? "Optimizing..." : "AI Engine Refinement"}
               </Button>
             </CardFooter>
           </Card>
@@ -248,24 +280,24 @@ export default function ContentHub() {
              <Card className="glass-panel border-white/10 glow-primary animate-in fade-in slide-in-from-top-4 duration-700">
              <CardHeader>
                <CardTitle className="font-headline font-bold text-primary flex items-center justify-between">
-                 <span>Engine Recommendation</span>
-                 <Badge className="bg-primary/20 text-primary border-primary/20">Active</Badge>
+                 <span>Engine Recommendations</span>
+                 <Badge className="bg-primary/20 text-primary border-primary/20">Optimal Performance</Badge>
                </CardTitle>
-               <CardDescription>Optimized for maximum interaction on {platform.toUpperCase()}.</CardDescription>
+               <CardDescription>Advanced heuristics applied for {platform.toUpperCase()} algorithms.</CardDescription>
              </CardHeader>
              <CardContent className="space-y-8">
                <div className="space-y-3">
-                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Refined Headline</Label>
-                 <div className="p-4 rounded-xl bg-background border border-primary/20 text-lg font-medium">
+                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Optimized Headline</Label>
+                 <div className="p-4 rounded-xl bg-background border border-primary/20 text-lg font-bold leading-tight">
                    "{optimizedData.optimizedHeadline}"
                  </div>
                </div>
 
                <div className="space-y-3">
-                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">High-Reach Hashtags</Label>
+                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Trending Hashtag Cluster</Label>
                  <div className="flex flex-wrap gap-2">
                    {optimizedData.suggestedHashtags.map((tag) => (
-                     <Badge key={tag} className="bg-accent/10 text-accent border-accent/20 hover:bg-accent hover:text-white transition-colors cursor-pointer">
+                     <Badge key={tag} className="bg-accent/10 text-accent border-accent/20 hover:bg-accent hover:text-white transition-all cursor-pointer px-3 py-1">
                        {tag}
                      </Badge>
                    ))}
@@ -273,12 +305,12 @@ export default function ContentHub() {
                </div>
 
                <div className="space-y-3">
-                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Sync Schedule Heuristics</Label>
+                 <Label className="text-xs uppercase tracking-widest text-muted-foreground font-bold">Peak Engagement Windows</Label>
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                    {optimizedData.idealPostingTimes.map((time) => (
-                     <div key={time} className="flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10">
+                     <div key={time} className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10 group hover:border-primary/50 transition-colors">
                        <Clock className="h-4 w-4 text-primary" />
-                       <span className="text-sm font-medium">{time}</span>
+                       <span className="text-sm font-bold">{time}</span>
                      </div>
                    ))}
                  </div>
@@ -292,82 +324,87 @@ export default function ContentHub() {
         <div className="lg:col-span-5">
           <div className="sticky top-24 space-y-6">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Live Feed Handshake</h3>
-              <div className="flex gap-1 items-center">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Handshake Preview</h3>
+              <div className="flex gap-2 items-center">
                 <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Direct Link Active</span>
+                <span className="text-[10px] font-bold text-muted-foreground uppercase">Real-Time Sync Active</span>
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[320px] aspect-[9/18] bg-black rounded-[3rem] border-[8px] border-zinc-800 shadow-2xl overflow-hidden ring-1 ring-white/10 transition-transform hover:scale-[1.01]">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-zinc-800 rounded-b-2xl z-20" />
+            <div className="relative mx-auto w-full max-w-[340px] aspect-[9/18.5] bg-black rounded-[3.5rem] border-[12px] border-zinc-900 shadow-2xl overflow-hidden ring-1 ring-white/10 transition-transform hover:scale-[1.01]">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-zinc-900 rounded-b-[2rem] z-20 flex items-center justify-center">
+                <div className="h-1 w-8 bg-zinc-800 rounded-full" />
+              </div>
               
-              <div className="h-full w-full bg-background p-4 pt-10 flex flex-col">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg" />
+              <div className="h-full w-full bg-[#0F1112] p-6 pt-12 flex flex-col">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-primary to-accent shadow-xl glow-primary" />
                   <div className="flex-1">
-                    <div className="h-3 w-20 bg-white/10 rounded mb-1" />
-                    <div className="h-2 w-12 bg-white/5 rounded" />
+                    <div className="h-4 w-24 bg-white/10 rounded-md mb-1.5" />
+                    <div className="h-3 w-16 bg-white/5 rounded-md" />
                   </div>
-                  <div className="p-1.5 rounded-lg bg-white/5 border border-white/10">
+                  <div className="p-2 rounded-xl bg-white/5 border border-white/10">
                     {getPlatformIcon(platform)}
                   </div>
                 </div>
 
-                <div className="flex-1 space-y-4 overflow-y-auto no-scrollbar">
-                  <div className="p-1 px-2 rounded-md bg-primary/10 border border-primary/20 mb-2">
-                     <p className="text-[9px] font-bold text-primary uppercase tracking-tighter">Injection Target: {targetAccountId || 'Global Nexus'}</p>
+                <div className="flex-1 space-y-5 overflow-y-auto no-scrollbar">
+                  <div className="p-2 px-3 rounded-lg bg-primary/5 border border-primary/10">
+                     <p className="text-[10px] font-bold text-primary uppercase tracking-tighter">Injection Node: {targetAccountId || 'Global Engine'}</p>
                   </div>
 
                   {optimizedData ? (
-                    <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-                      <p className="text-sm font-bold mb-2">"{optimizedData.optimizedHeadline}"</p>
-                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-4">
+                    <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 space-y-3">
+                      <p className="text-base font-bold text-white leading-snug">"{optimizedData.optimizedHeadline}"</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-6">
                         {content}
                       </p>
-                      <div className="flex flex-wrap gap-1 mt-3">
+                      <div className="flex flex-wrap gap-1.5 mt-4">
                         {optimizedData.suggestedHashtags.map(tag => (
-                          <span key={tag} className="text-[10px] text-primary font-bold">{tag}</span>
+                          <span key={tag} className="text-[11px] text-primary font-bold">{tag}</span>
                         ))}
                       </div>
                     </div>
                   ) : (
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       {content ? (
-                         <p className="text-xs text-muted-foreground leading-relaxed italic opacity-80">{content}</p>
+                         <p className="text-sm text-muted-foreground leading-relaxed italic opacity-90">{content}</p>
                       ) : (
-                        <div className="space-y-3 opacity-20">
-                          <div className="h-4 w-full bg-white/10 rounded" />
-                          <div className="h-4 w-3/4 bg-white/10 rounded" />
+                        <div className="space-y-4 opacity-10">
+                          <div className="h-5 w-full bg-white/10 rounded-lg" />
+                          <div className="h-5 w-3/4 bg-white/10 rounded-lg" />
+                          <div className="h-5 w-1/2 bg-white/10 rounded-lg" />
                         </div>
                       )}
                     </div>
                   )}
                   
-                  <div className="aspect-square w-full bg-gradient-to-br from-white/5 to-transparent rounded-2xl border border-white/5 flex flex-col items-center justify-center p-8 text-center relative group">
+                  <div className="aspect-square w-full bg-gradient-to-br from-white/5 to-transparent rounded-[2.5rem] border border-white/5 flex flex-col items-center justify-center p-10 text-center relative group overflow-hidden">
                     {mediaFile ? (
                       <div className="animate-in zoom-in duration-500 flex flex-col items-center">
-                        <FileCode className="h-12 w-12 text-primary mb-3" />
-                        <p className="text-[10px] font-bold text-white uppercase truncate max-w-[200px]">{mediaFile.name}</p>
-                        <p className="text-[8px] text-muted-foreground uppercase mt-1">Ready for direct upload</p>
+                        <FileCode className="h-16 w-16 text-primary mb-4 animate-glow" />
+                        <p className="text-xs font-bold text-white uppercase truncate max-w-[220px]">{mediaFile.name}</p>
+                        <p className="text-[10px] text-muted-foreground uppercase mt-2 tracking-widest">Asset Handshake Ready</p>
                       </div>
                     ) : (
-                      <>
-                        <ImageIcon className="h-12 w-12 text-white/5 mb-3" />
-                        <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Visual Asset Preview</p>
-                      </>
+                      <div className="flex flex-col items-center opacity-30">
+                        <ImageIcon className="h-16 w-16 text-white mb-4" />
+                        <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Waiting for Asset</p>
+                      </div>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
-                  <div className="flex gap-4">
-                    <div className="h-4 w-4 bg-white/10 rounded-full" />
-                    <div className="h-4 w-4 bg-white/10 rounded-full" />
-                    <div className="h-4 w-4 bg-white/10 rounded-full" />
+                <div className="mt-6 pt-6 border-t border-white/5 flex justify-between items-center">
+                  <div className="flex gap-5">
+                    <div className="h-5 w-5 bg-white/5 rounded-lg" />
+                    <div className="h-5 w-5 bg-white/5 rounded-lg" />
+                    <div className="h-5 w-5 bg-white/5 rounded-lg" />
                   </div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-[10px] text-muted-foreground font-bold">{scheduledDate?.toLocaleDateString() || 'Draft'}</span>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="text-[10px] border-white/10 text-muted-foreground font-bold">
+                      {scheduledDate?.toLocaleDateString() || 'LIVE'}
+                    </Badge>
                   </div>
                 </div>
               </div>
@@ -377,27 +414,30 @@ export default function ContentHub() {
               <Button 
                 onClick={handleFinalize}
                 disabled={finalizing || (!content && !mediaFile)}
-                className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-7 rounded-2xl transition-all active:scale-[0.98] relative overflow-hidden group" 
+                className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-8 rounded-2xl transition-all active:scale-[0.98] relative overflow-hidden group shadow-2xl" 
               >
                 {finalizing ? (
-                  <div className="flex items-center gap-2">
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    Injecting Node...
+                  <div className="flex items-center gap-3">
+                    <Loader2 className="h-6 w-6 animate-spin" />
+                    <span className="text-lg">Infiltrating Nodes...</span>
                   </div>
                 ) : (
-                  <>
-                    <Send className="h-5 w-5 mr-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    Finalize & Direct Post
-                  </>
+                  <div className="flex items-center justify-center gap-3">
+                    <Send className="h-6 w-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    <span className="text-lg">Finalize & Inject Post</span>
+                  </div>
                 )}
               </Button>
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3">
-                <Link2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                <div className="flex flex-col">
-                  <p className="text-[10px] text-muted-foreground leading-relaxed uppercase tracking-wider font-medium">
-                    Engine Link: <span className="text-white font-bold">{targetAccountId || "Global Main Feed"}</span>
+              
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Globe className="h-5 w-5 text-primary" />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed uppercase tracking-widest font-bold">
+                    Target Identity: <span className="text-white">{targetAccountId || "Global Main Feed"}</span>
                   </p>
-                  <p className="text-[9px] text-primary/60 font-mono mt-1">Status: Handshake Verified / {platform.toUpperCase()}</p>
+                  <p className="text-[10px] text-primary/80 font-mono mt-1 font-bold">Protocols: TLS 1.3 / Direct Handshake</p>
                 </div>
               </div>
             </div>
