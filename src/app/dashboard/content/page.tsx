@@ -1,7 +1,6 @@
-
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -26,22 +25,24 @@ import {
   Video,
   Link2,
   Upload,
-  Check
+  Check,
+  FileCode
 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { cn } from "@/lib/utils"
 
 export default function ContentHub() {
   const { toast } = useToast()
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const [content, setContent] = useState("")
   const [platform, setPlatform] = useState<string>("twitter")
   const [optimizing, setOptimizing] = useState(false)
   const [optimizedData, setOptimizedData] = useState<AIContentOptimizationOutput | null>(null)
   
-  // New States
+  // States
   const [targetAccountId, setTargetAccountId] = useState("")
   const [scheduledDate, setScheduledDate] = useState<Date | undefined>(new Date())
-  const [mediaUploaded, setMediaUploaded] = useState(false)
+  const [mediaFile, setMediaFile] = useState<File | null>(null)
 
   const handleOptimize = async () => {
     if (!content) {
@@ -59,6 +60,21 @@ export default function ContentHub() {
     } finally {
       setOptimizing(false)
     }
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0]
+      setMediaFile(file)
+      toast({
+        title: "Asset Selected",
+        description: `${file.name} has been queued and optimized for deployment.`,
+      })
+    }
+  }
+
+  const triggerFileSelect = () => {
+    fileInputRef.current?.click()
   }
 
   const handleFinalize = () => {
@@ -118,7 +134,7 @@ export default function ContentHub() {
                 <div className="space-y-2">
                   <Label className="flex items-center gap-2">
                     <Link2 className="h-3 w-3 text-primary" />
-                    Direct Account ID / URL
+                    Direct Account Handle / URL
                   </Label>
                   <Input 
                     placeholder="e.g. @username or profile URL"
@@ -140,26 +156,23 @@ export default function ContentHub() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" size="sm" className={cn("border-white/10", mediaUploaded && "border-primary text-primary")}>
-                      {mediaUploaded ? <Check className="h-4 w-4 mr-2" /> : <ImageIcon className="h-4 w-4 mr-2" />}
-                      {mediaUploaded ? "Media Attached" : "Add Media"}
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="glass-panel border-white/10 text-white">
-                    <DialogHeader>
-                      <DialogTitle>Media Library</DialogTitle>
-                    </DialogHeader>
-                    <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-white/10 rounded-2xl hover:border-primary/50 transition-colors cursor-pointer" onClick={() => { setMediaUploaded(true); toast({ title: "File Selected", description: "Image optimized for display." }) }}>
-                      <Upload className="h-8 w-8 text-muted-foreground mb-4" />
-                      <p className="text-sm text-muted-foreground">Drop images or videos to upload</p>
-                    </div>
-                    <DialogFooter>
-                      <Button onClick={() => setMediaUploaded(true)} className="w-full bg-primary text-background font-bold">Confirm Selection</Button>
-                    </DialogFooter>
-                  </DialogContent>
-                </Dialog>
+                <input 
+                  type="file" 
+                  className="hidden" 
+                  ref={fileInputRef} 
+                  onChange={handleFileChange}
+                  accept="image/*,video/*"
+                />
+                
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={triggerFileSelect}
+                  className={cn("border-white/10 transition-all", mediaFile && "border-primary text-primary bg-primary/5")}
+                >
+                  {mediaFile ? <Check className="h-4 w-4 mr-2" /> : <ImageIcon className="h-4 w-4 mr-2" />}
+                  {mediaFile ? "Asset Attached" : "Add Media"}
+                </Button>
 
                 <Dialog>
                   <DialogTrigger asChild>
@@ -182,7 +195,7 @@ export default function ContentHub() {
                 </Dialog>
 
                 {targetAccountId && (
-                  <Badge variant="outline" className="border-primary/20 text-primary py-1 px-3">
+                  <Badge variant="outline" className="border-primary/20 text-primary py-1 px-3 animate-in fade-in zoom-in">
                     Target: {targetAccountId}
                   </Badge>
                 )}
@@ -191,7 +204,7 @@ export default function ContentHub() {
             <CardFooter className="bg-white/5 flex justify-between">
               <Button 
                 variant="ghost" 
-                onClick={() => { setContent(""); setOptimizedData(null); setTargetAccountId(""); setMediaUploaded(false); }}
+                onClick={() => { setContent(""); setOptimizedData(null); setTargetAccountId(""); setMediaFile(null); }}
                 className="hover:text-destructive"
               >
                 Clear
@@ -278,10 +291,14 @@ export default function ContentHub() {
                 </div>
 
                 <div className="flex-1 space-y-4 overflow-y-auto no-scrollbar">
+                  <div className="p-1 px-2 rounded-md bg-primary/10 border border-primary/20 mb-2">
+                     <p className="text-[9px] font-bold text-primary uppercase tracking-tighter">Posting to: {targetAccountId || 'Main Feed'}</p>
+                  </div>
+
                   {optimizedData ? (
                     <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
                       <p className="text-sm font-bold mb-2">"{optimizedData.optimizedHeadline}"</p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
+                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-4">
                         {content}
                       </p>
                       <div className="flex flex-wrap gap-1 mt-3">
@@ -298,11 +315,12 @@ export default function ContentHub() {
                     </div>
                   )}
                   
-                  <div className="aspect-square w-full bg-gradient-to-br from-white/5 to-transparent rounded-2xl border border-white/5 flex flex-col items-center justify-center p-8 text-center">
-                    {mediaUploaded ? (
-                      <div className="animate-in zoom-in duration-300">
-                        <Check className="h-12 w-12 text-primary mb-2" />
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase">Asset Locked</p>
+                  <div className="aspect-square w-full bg-gradient-to-br from-white/5 to-transparent rounded-2xl border border-white/5 flex flex-col items-center justify-center p-8 text-center relative group">
+                    {mediaFile ? (
+                      <div className="animate-in zoom-in duration-500 flex flex-col items-center">
+                        <FileCode className="h-12 w-12 text-primary mb-3" />
+                        <p className="text-[10px] font-bold text-white uppercase">{mediaFile.name}</p>
+                        <p className="text-[8px] text-muted-foreground uppercase mt-1">Ready for direct upload</p>
                       </div>
                     ) : (
                       <>
@@ -330,16 +348,19 @@ export default function ContentHub() {
               <Button 
                 onClick={handleFinalize}
                 className="w-full bg-accent text-white hover:bg-accent/90 glow-accent font-bold py-7 rounded-2xl transition-all active:scale-[0.98]" 
-                disabled={!optimizedData}
+                disabled={!optimizedData && !content}
               >
                 <Send className="h-5 w-5 mr-2" />
                 Finalize & Direct Post
               </Button>
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3">
                 <Link2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                <p className="text-[10px] text-muted-foreground leading-relaxed uppercase tracking-wider font-medium">
-                  Configured for: <span className="text-white font-bold">{targetAccountId || "Main Platform Feed"}</span>
-                </p>
+                <div className="flex flex-col">
+                  <p className="text-[10px] text-muted-foreground leading-relaxed uppercase tracking-wider font-medium">
+                    Engine Target: <span className="text-white font-bold">{targetAccountId || "Global Nexus Feed"}</span>
+                  </p>
+                  <p className="text-[9px] text-primary/60 font-mono mt-1">Protocol: {platform.toUpperCase()} / Direct Injection</p>
+                </div>
               </div>
             </div>
           </div>
